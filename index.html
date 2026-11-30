@@ -53,8 +53,8 @@
       background-size: cover;
       background-position: center 18%;
       background-repeat: no-repeat;
-      opacity: 0.36;
-      filter: grayscale(10%) contrast(112%) brightness(1.02);
+      opacity: 0.24;
+      filter: grayscale(20%) contrast(115%) brightness(0.95);
       transition: background-image 0.45s ease, opacity 0.3s ease;
       pointer-events: none;
     }
@@ -66,7 +66,7 @@
       width: 100vw;
       height: 100vh;
       z-index: -2;
-      opacity: 0.55;
+      opacity: 0.72;
       pointer-events: none;
     }
 
@@ -79,7 +79,7 @@
       background:
         radial-gradient(circle at 20% 18%, rgba(0, 240, 255, 0.08), transparent 44%),
         radial-gradient(circle at 80% 78%, rgba(0, 255, 136, 0.06), transparent 46%),
-        linear-gradient(180deg, rgba(6, 10, 17, 0.45) 0%, rgba(6, 10, 17, 0.72) 100%);
+        linear-gradient(180deg, rgba(6, 10, 17, 0.62) 0%, rgba(6, 10, 17, 0.84) 100%);
     }
 
     /* Header & Locked 8-Heading Navigation */
@@ -1710,12 +1710,11 @@
     document.getElementById('profile-upload-input').addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file) return;
+      if (!isAuthenticated || !editMode) { e.target.value = ''; openLoginModal(); return; }
       const b64 = await fileToBase64(file);
       if (!data.personalPhotos.includes(b64)) data.personalPhotos.unshift(b64);
       setMainProfilePhoto(b64, true);
-      if (!isAuthenticated || !editMode) {
-        openLoginModal();
-      }
+      await syncStateToDatabase();
       e.target.value = '';
     });
 

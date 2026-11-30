@@ -4,15 +4,51 @@ import hashlib
 import secrets
 import time
 import json
+import requests
+try:
+    import cloudinary
+    import cloudinary.uploader
+except ImportError:
+    cloudinary = None
 from flask import Flask, request, jsonify, send_from_directory
 
 app = Flask(__name__, static_folder='.', static_url_path='')
 
-DB_PATH = 'portfolio.db'
+DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'portfolio.db')
 DEFAULT_USER = 'sachin'
 DEFAULT_PASS_HASH = '1f31c8f6fe84c10aea9007dee340caecf2687193e8c75e0781e6ce380deb442e'
 
 ADMIN_SESSIONS = {}   # token -> expires_at
+CLOUDINARY_ENABLED = bool(cloudinary and os.getenv('CLOUDINARY_CLOUD_NAME') and os.getenv('CLOUDINARY_API_KEY') and os.getenv('CLOUDINARY_API_SECRET'))
+if CLOUDINARY_ENABLED:
+    cloudinary.config(cloud_name=os.getenv('CLOUDINARY_CLOUD_NAME'), api_key=os.getenv('CLOUDINARY_API_KEY'), api_secret=os.getenv('CLOUDINARY_API_SECRET'), secure=True)
+STATE_PUBLIC_ID = 'sachin_portfolio/portfolio_state'
+
+def upload_media(data_url, folder='sachin_portfolio/media'):
+    if not CLOUDINARY_ENABLED: return data_url
+    result = cloudinary.uploader.upload(data_url, folder=folder, resource_type='auto')
+    return result.get('secure_url', data_url)
+
+def remoteize(value):
+    if isinstance(value, dict): return {k: remoteize(v) for k, v in value.items()}
+    if isinstance(value, list): return [remoteize(v) for v in value]
+    if isinstance(value, str) and value.startswith('data:') and ';base64,' in value: return upload_media(value)
+    return value
+
+def save_remote_state(state):
+    if not CLOUDINARY_ENABLED: return False
+    payload = json.dumps(state, ensure_ascii=False, separators=(',', ':'))
+    cloudinary.uploader.upload(payload.encode('utf-8'), public_id=STATE_PUBLIC_ID, resource_type='raw', overwrite=True, invalidate=True)
+    return True
+
+def load_remote_state():
+    if not CLOUDINARY_ENABLED: return None
+    url = f"https://res.cloudinary.com/{os.getenv('CLOUDINARY_CLOUD_NAME')}/raw/upload/{STATE_PUBLIC_ID}.json"
+    response = requests.get(url, timeout=12)
+    if response.status_code == 200:
+        try: return response.json()
+        except Exception: return None
+    return None
 
 
 def hash_text(val: str) -> str:
@@ -60,10 +96,7 @@ def init_db():
             (DEFAULT_USER, DEFAULT_PASS_HASH)
         )
     else:
-        cur.execute(
-            'UPDATE admin_config SET pass_hash = ? WHERE id = 1',
-            (DEFAULT_PASS_HASH,)
-        )
+        pass  # Preserve the admin password configured in the database.
     conn.commit()
     conn.close()
 
@@ -91,7 +124,10 @@ def get_state():
     msgs = conn.execute('SELECT * FROM messages ORDER BY id DESC').fetchall()
     conn.close()
 
-    state = json.loads(row['data_json']) if row else None
+    state = None
+    try: state = load_remote_state()
+    except Exception: state = None
+    if state is None and row: state = json.loads(row['data_json'])
     is_admin = verify_token(request)
     msg_list = []
     for m in msgs:
@@ -112,15 +148,14 @@ def save_state():
     if not verify_token(request):
         return jsonify({'ok': False, 'error': 'Unauthorized! Login required.'}), 401
     payload = request.get_json(force=True)
+    state = remoteize(payload.get('state', {}))
     conn = get_db()
-    conn.execute(
-        'INSERT INTO portfolio_state (id, data_json) VALUES (1, ?) '
-        'ON CONFLICT(id) DO UPDATE SET data_json = excluded.data_json',
-        (json.dumps(payload.get('state', {})),)
-    )
-    conn.commit()
-    conn.close()
-    return jsonify({'ok': True})
+    conn.execute('INSERT INTO portfolio_state (id, data_json) VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET data_json = excluded.data_json', (json.dumps(state, ensure_ascii=False),))
+    conn.commit(); conn.close()
+    try:
+        if CLOUDINARY_ENABLED: save_remote_state(state)
+    except Exception: return jsonify({'ok': False, 'error': 'Cloud storage save failed. Check Cloudinary settings and logs.'}), 502
+    return jsonify({'ok': True, 'persistentStorage': CLOUDINARY_ENABLED})
 
 
 @app.route('/api/login', methods=['POST'])
@@ -203,8 +238,10 @@ def delete_message(msg_id):
     return jsonify({'ok': True})
 
 
+# Ensure tables exist when hosted via WSGI (PythonAnywhere).
+init_db()
+
 if __name__ == '__main__':
-    init_db()
     print("====================================================", flush=True)
     print("  Sachin Yadav Portfolio Server Running!", flush=True)
     print("  Open in browser: http://127.0.0.1:5000", flush=True)
