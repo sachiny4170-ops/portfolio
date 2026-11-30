@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sachin Yadav | Cybersecurity & VAPT Portfolio</title>
+  <style>
+    :root {
+      --bg: #060a11;
+      --surface: rgba(13, 20, 34, 0.80);
+      --card: rgba(16, 25, 42, 0.82);
+      --border: rgba(36, 56, 88, 0.85);
+      --text: #eef4fc;
+      --muted: #94a6c2;
+      --accent: #00f0ff;
+      --accent-green: #00ff88;
+      --accent-soft: rgba(0, 240, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #05080f; }
+    ::-webkit-scrollbar-thumb { background: #1e2f4d; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Scroll Progress Bar */
+    #scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-green));
+      z-index: 200;
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    /* Dynamic Full-Page Profile Watermark Background */
+    #profile-watermark-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background-image: url('69333.jpg');
+      background-size: cover;
+      background-position: center 18%;
+      background-repeat: no-repeat;
+      opacity: 0.36;
+      filter: grayscale(10%) contrast(112%) brightness(1.02);
+      transition: background-image 0.45s ease, opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    /* Live Hacking Matrix Background */
+    #hack-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    /* Atmospheric Cyber Vignette */
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(0, 240, 255, 0.08), transparent 44%),
+        radial-gradient(circle at 80% 78%, rgba(0, 255, 136, 0.06), transparent 46%),
+        linear-gradient(180deg, rgba(6, 10, 17, 0.45) 0%, rgba(6, 10, 17, 0.72) 100%);
+    }
+
+    /* Header & Locked 8-Heading Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 10, 17, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      max-width: 1160px;
+      margin: auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.18rem;
+      color: #fff;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.75rem; list-style: none; }
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.3rem 0.55rem;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .action-btn {
+      background: rgba(16, 25, 42, 0.92);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 0.38rem 0.78rem;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .action-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.2);
+    }
+    .action-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-green));
+      color: #04080f;
+      border-color: transparent;
+    }
+
+    main { max-width: 1160px; margin: auto; padding: 1.5rem; position: relative; z-index: 1; }
+    section { padding: 3.8rem 0; border-bottom: 1px solid rgba(36, 56, 88, 0.55); scroll-margin-top: 72px; }
+    section:last-child { border-bottom: none; }
+
+    .section-head {
+      margin-bottom: 1.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    h2.section-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.28rem;
+      letter-spacing: 0.3px;
+    }
+    h2.section-title::before {
+      content: "//";
+      color: var(--accent);
+      font-family: monospace;
+      font-size: 1.2rem;
+    }
+
+    /* Hero Box with Side Photo Position */
+    .hero-box {
+      background: linear-gradient(145deg, rgba(16, 25, 42, 0.86), rgba(10, 16, 28, 0.84));
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      padding: 2.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-box::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-green), transparent);
+    }
+
+    .hero-content { flex: 1 1 450px; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-green);
+      background: rgba(0, 255, 136, 0.09);
+      border: 1px solid rgba(0, 255, 136, 0.28);
+      padding: 0.26rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 8px var(--accent-green);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .hero-box h1 {
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      margin-bottom: 0.45rem;
+      color: #fff;
+      font-weight: 800;
+    }
+    .hero-box h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .typewriter-line {
+      font-family: monospace;
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
+      min-height: 1.5rem;
+    }
+    .hero-box p { color: var(--muted); max-width: 650px; margin-bottom: 0.8rem; font-size: 0.95rem; }
+    .edu-tag {
+      font-size: 0.86rem;
+      color: #cfe3ff;
+      background: rgba(0, 240, 255, 0.07);
+      border-left: 3px solid var(--accent);
+      padding: 0.45rem 0.8rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 1.3rem;
+    }
+
+    /* Quick Stats Row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+    .stat-item {
+      background: rgba(7, 12, 22, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 0.8rem;
+      text-align: center;
+    }
+    .stat-item strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+    .stat-item span {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Side Photo Card */
+    .hero-photo-side {
+      flex: 0 0 255px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+      margin: auto;
+    }
+    .profile-frame {
+      width: 238px;
+      height: 262px;
+      border-radius: 18px;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.25);
+      overflow: hidden;
+      background: #09101d;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .profile-frame::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0;
+      height: 2px;
+      background: rgba(0, 240, 255, 0.55);
+      box-shadow: 0 0 10px var(--accent);
+      animation: scanLine 3.6s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes scanLine {
+      0% { top: 0%; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+    .profile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .profile-fallback {
+      text-align: center;
+      padding: 1rem;
+      color: var(--accent);
+      font-size: 0.86rem;
+    }
+    .verified-badge {
+      font-size: 0.78rem;
+      color: var(--accent-green);
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid rgba(0, 255, 136, 0.32);
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .photo-strip {
+      display: flex;
+      gap: 0.45rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .photo-thumb-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      background: #0d1524;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+    .photo-thumb-btn:hover, .photo-thumb-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+      transform: translateY(-2px);
+    }
+    .photo-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.3rem;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #00c8ff);
+      color: #04080f;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 240, 255, 0.25);
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(0, 240, 255, 0.4);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.62rem 1.15rem;
+      border-radius: 8px;
+      background: rgba(16, 25, 42, 0.9);
+      color: var(--accent);
+      border: 1px solid rgba(0, 240, 255, 0.38);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.35rem;
+    }
+    .card {
+      background: linear-gradient(160deg, rgba(19, 30, 50, 0.84), rgba(12, 19, 33, 0.86));
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 240, 255, 0.55);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 18px rgba(0, 240, 255, 0.12);
+    }
+    .card:hover::before { opacity: 1; }
+
+    .card h3 { font-size: 1.1rem; color: #ffffff; margin-bottom: 0.35rem; font-weight: 700; }
+    .card .meta { font-size: 0.82rem; color: var(--accent); margin-bottom: 0.65rem; font-weight: 600; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+
+    .card-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 9px;
+      margin-bottom: 0.9rem;
+      border: 1px solid var(--border);
+      background: #0a101d;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+    .card-img:hover { transform: scale(1.015); }
+
+    .cert-placeholder {
+      width: 100%;
+      height: 125px;
+      border-radius: 9px;
+      margin-bottom: 0.9rem;
+      border: 1px dashed rgba(0, 240, 255, 0.35);
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.06), rgba(0, 255, 136, 0.04));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      color: var(--accent);
+      font-size: 0.82rem;
+      text-align: center;
+      padding: 0.6rem;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.95rem; }
+    .tag {
+      background: rgba(0, 240, 255, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .tag:hover {
+      background: rgba(0, 240, 255, 0.2);
+      border-color: var(--accent);
+    }
+
+    .card-controls {
+      display: none;
+      gap: 0.45rem;
+      margin-top: 0.9rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    body.edit-mode .card-controls,
+    body.edit-mode .edit-only { display: flex !important; }
+    .edit-only { display: none !important; }
+    body.edit-mode [contenteditable="true"] {
+      outline: 1px dashed rgba(0, 240, 255, 0.65);
+      border-radius: 4px;
+      padding: 2px 4px;
+    }
+
+    /* Contact Section */
+    .contact-card {
+      background: linear-gradient(145deg, rgba(16, 25, 42, 0.85), rgba(10, 16, 28, 0.88));
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.7rem;
+    }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.1rem; }
+    .contact-links a, .contact-links button {
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 0.58rem 1.05rem;
+      border-radius: 8px;
+      background: rgba(18, 28, 46, 0.9);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .contact-links a:hover, .contact-links button:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    /* Visitor Ask / Message Box inside Contact */
+    .qa-divider {
+      margin: 1.5rem 0 1.2rem;
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+    .qa-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    @media (max-width: 600px) {
+      .qa-form-grid { grid-template-columns: 1fr; }
+    }
+    .qa-input {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      background: rgba(7, 11, 18, 0.92);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .qa-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .qa-list {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .qa-item {
+      background: rgba(9, 15, 26, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+    .qa-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+      font-size: 0.85rem;
+    }
+    .qa-reply {
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      background: rgba(0, 255, 136, 0.07);
+      border-left: 3px solid var(--accent-green);
+      font-size: 0.88rem;
+    }
+    .qa-reply-box {
+      display: none;
+      margin-top: 0.65rem;
+      gap: 0.5rem;
+      flex-direction: column;
+    }
+    body.edit-mode .qa-reply-box {
+      display: flex;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(4, 8, 15, 0.88);
+      backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 1.2rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #0e1522;
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.25);
+      border-radius: 14px;
+      max-width: 540px;
+      width: 100%;
+      padding: 1.5rem;
+    }
+    .modal-box.wide { max-width: 860px; max-height: 90vh; overflow-y: auto; }
+    .modal-box h3 { color: #fff; margin-bottom: 1rem; }
+    .form-group { margin-bottom: 0.85rem; }
+    .form-group label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.3rem; }
+    .form-group input, .form-group textarea {
+      width: 100%; padding: 0.55rem 0.75rem; border-radius: 6px;
+      background: #070b12; border: 1px solid var(--border); color: #fff; font-family: inherit;
+    }
+    .lightbox-img {
+      max-width: 92vw; max-height: 85vh; border-radius: 10px;
+      border: 2px solid var(--accent); box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+    }
+    .resume-sheet {
+      background: #09101d; border: 1px solid var(--border); border-radius: 10px;
+      padding: 1.3rem; color: var(--text); font-size: 0.9rem; line-height: 1.6;
+    }
+    .resume-sheet h4 {
+      color: var(--accent); margin: 0.9rem 0 0.35rem;
+      border-bottom: 1px solid var(--border); padding-bottom: 0.2rem;
+    }
+    .auth-error {
+      color: #ff6b6b;
+      font-size: 0.82rem;
+      margin-top: 0.4rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="scroll-bar"></div>
+  <!-- Full-Page Subtle Profile Watermark Background -->
+  <div id="profile-watermark-bg"></div>
+  <!-- Live Hacking Matrix Code Layer -->
+  <canvas id="hack-bg"></canvas>
+  <div class="bg-vignette"></div>
+
+  <!-- Fixed 8-Heading Navigation -->
+  <header>
+    <nav>
+      <a href="#home" class="logo"><span>&lt;/&gt;</span> Sachin Yadav</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button type="button" class="action-btn" id="toggle-edit-btn">Edit Mode: OFF</button>
+        <button type="button" class="action-btn edit-only" id="change-pass-btn" onclick="openChangePassModal()">Password</button>
+        <button type="button" class="action-btn" id="export-html-btn">Export HTML</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Home -->
+    <section id="home">
+      <div class="section-head"><h2 class="section-title">Home</h2></div>
+      <div class="hero-box">
+        <div class="hero-content">
+          <div class="status-pill"><span class="status-dot"></span> Open to VAPT &amp; Offensive Security Roles</div>
+          <h1>Hi, I'm <span id="hero-name" contenteditable="false">Sachin Yadav</span></h1>
+          <div class="typewriter-line" id="typewriter-text">&gt; Vulnerability Assessment &amp; Penetration Testing (VAPT)</div>
+          <p id="hero-bio" contenteditable="false">
+            Computer Science student with a strong foundation in Cybersecurity, Web Security, and Networking. Hands-on experience in vulnerability assessment and web application penetration testing through TryHackMe labs, virtual internships, and security projects using Kali Linux, Burp Suite, Nmap, and Python, with working knowledge of the OWASP Top 10.
+          </p>
+          <div class="edu-tag" id="hero-edu" contenteditable="false">
+            <strong>Education:</strong> B.Tech (Computer Science &amp; Engineering) — SR Group of Institutions, Lucknow (AKTU) • 2024–2028
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-item"><strong>VAPT</strong><span>Web &amp; Network Security</span></div>
+            <div class="stat-item"><strong>100%</strong><span>Python Assessment Score</span></div>
+            <div class="stat-item"><strong>7+</strong><span>Verified Certifications</span></div>
+            <div class="stat-item"><strong>Bugcrowd</strong><span>Security Researcher</span></div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.7rem; align-items:center;">
+            <a href="#projects" class="btn">View Projects</a>
+            <button type="button" class="btn-outline" onclick="openResumeModal()">View Resume</button>
+            <button type="button" class="btn-outline" onclick="downloadResume()">Download Resume</button>
+            <label class="action-btn" style="padding:0.62rem 0.95rem;">
+              + Upload Resume PDF
+              <input type="file" id="resume-upload-input" accept=".pdf,application/pdf" hidden />
+            </label>
+            <label class="action-btn" style="padding:0.62rem 0.95rem;">
+              + Upload My Photo
+              <input type="file" id="profile-upload-input" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+
+        <!-- Side Photo Position (Automatically Syncs with Background Watermark) -->
+        <div class="hero-photo-side">
+          <div class="profile-frame" id="profile-frame">
+            <img id="main-profile-img" src="69333.jpg" alt="Sachin Yadav"
+                 onerror="this.style.display='none'; document.getElementById('profile-fallback').style.display='block';" />
+            <div class="profile-fallback" id="profile-fallback" style="display:none;">
+              <strong>Sachin Yadav</strong><br/>
+              Click "+ Upload My Photo" to set your portrait
+            </div>
+          </div>
+          <span class="verified-badge">✔️ Sachin Yadav • Security Researcher</span>
+          <div class="photo-strip" id="profile-switcher"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Projects -->
+    <section id="projects">
+      <div class="section-head">
+        <h2 class="section-title">Projects</h2>
+        <button type="button" class="action-btn edit-only" onclick="openItemModal('projects')">+ Add Project</button>
+      </div>
+      <div class="grid" id="projects-container"></div>
+    </section>
+
+    <!-- 3. Skills -->
+    <section id="skills">
+      <div class="section-head">
+        <h2 class="section-title">Skills</h2>
+        <button type="button" class="action-btn edit-only" onclick="openItemModal('skills')">+ Add Skill</button>
+      </div>
+      <div class="grid" id="skills-container"></div>
+    </section>
+
+    <!-- 4. Certificates (Strictly Certificates Only) -->
+    <section id="certificates">
+      <div class="section-head">
+        <h2 class="section-title">Certificates</h2>
+        <button type="button" class="action-btn edit-only" onclick="openItemModal('certificates')">+ Add Certificate</button>
+      </div>
+      <div class="grid" id="certificates-container"></div>
+    </section>
+
+    <!-- 5. Achievements -->
+    <section id="achievements">
+      <div class="section-head">
+        <h2 class="section-title">Achievements</h2>
+        <button type="button" class="action-btn edit-only" onclick="openItemModal('achievements')">+ Add Achievement</button>
+      </div>
+      <div class="grid" id="achievements-container"></div>
+    </section>
+
+    <!-- 6. Experience -->
+    <section id="experience">
+      <div class="section-head">
+        <h2 class="section-title">Experience</h2>
+        <button type="button" class="action-btn edit-only" onclick="openItemModal('experience')">+ Add Experience</button>
+      </div>
+      <div class="grid" id="experience-container"></div>
+    </section>
+
+    <!-- 7. Gallery (Personal Photos Only) -->
+    <section id="gallery">
+      <div class="section-head">
+        <h2 class="section-title">Gallery</h2>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <label class="action-btn">
+            + Add Personal Photos
+            <input type="file" id="bulk-personal-photos" accept="image/*" multiple hidden />
+          </label>
+          <button type="button" class="action-btn edit-only" onclick="openItemModal('gallery')">+ Add Photo Card</button>
+        </div>
+      </div>
+      <div class="grid" id="gallery-container"></div>
+    </section>
+
+    <!-- 8. Contact -->
+    <section id="contact">
+      <div class="section-head"><h2 class="section-title">Contact</h2></div>
+      <div class="contact-card">
+        <p id="contact-text" contenteditable="false" style="color: var(--muted);">
+          Unnao, UP, India • Seeking an entry-level VAPT / Penetration Tester role or internship to identify, exploit, and report security vulnerabilities.
+        </p>
+        <div class="contact-links">
+          <a href="tel:+918795066967">+91 8795066967</a>
+          <a href="mailto:sachiny4170@gmail.com">sachiny4170@gmail.com</a>
+          <a href="https://github.com/sachiny4170-ops" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/sachinyadav-cse" target="_blank" rel="noopener">LinkedIn</a>
+          <button type="button" onclick="downloadResume()">Download Resume (PDF)</button>
+        </div>
+
+        <hr class="qa-divider" />
+
+        <!-- Direct Message / Question Box -->
+        <h3 style="color:#fff; font-size:1.08rem; margin-bottom:0.35rem;">💬 Ask a Question / Send a Message</h3>
+        <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.85rem;">
+          Agar kuch puchna ho ya message bhejna ho to neeche likhein — main yahin reply dunga:
+        </p>
+        <form id="visitor-message-form">
+          <div class="qa-form-grid">
+            <input type="text" id="visitor-name" class="qa-input" placeholder="Your Name *" required />
+            <input type="text" id="visitor-contact" class="qa-input" placeholder="Email / Mobile (Optional)" />
+          </div>
+          <div style="margin-bottom:0.75rem;">
+            <textarea id="visitor-text" class="qa-input" rows="2" placeholder="Apna message ya sawal yahan likhein... *" required></textarea>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <span id="msg-sent-status" style="font-size:0.82rem; color:var(--accent-green); display:none;">✔️ Message sent!</span>
+            <button type="submit" class="btn">Send Message</button>
+          </div>
+        </form>
+
+        <!-- Messages & Replies List -->
+        <div class="qa-list" id="messages-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Sachin Yadav • Unnao, UP, India</footer>
+
+  <!-- Password Only Security Login Modal (No OTP, No Forgot Option) -->
+  <div class="modal-backdrop" id="login-modal" onclick="if(event.target===this) closeLoginModal()">
+    <div class="modal-box">
+      <h3>🔐 Unlock Edit Mode</h3>
+      <form id="login-form">
+        <div class="form-group">
+          <label>Enter Password</label>
+          <input type="password" id="login-password" placeholder="Enter Password" required autocomplete="current-password" />
+        </div>
+        <div class="auth-error" id="login-error">❌ Invalid Password!</div>
+        <div style="display:flex; gap:0.6rem; justify-content:flex-end; margin-top:1.1rem;">
+          <button type="button" class="action-btn" onclick="closeLoginModal()">Cancel</button>
+          <button type="submit" class="btn">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Change Password Modal -->
+  <div class="modal-backdrop" id="changepass-modal" onclick="if(event.target===this) closeChangePassModal()">
+    <div class="modal-box">
+      <h3>🔑 Change Password</h3>
+      <form id="changepass-form">
+        <div class="form-group">
+          <label>New Password</label>
+          <input type="password" id="new-password" minlength="4" placeholder="New Password" required />
+        </div>
+        <div style="display:flex; gap:0.6rem; justify-content:flex-end; margin-top:1.1rem;">
+          <button type="button" class="action-btn" onclick="closeChangePassModal()">Cancel</button>
+          <button type="submit" class="btn">Save Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" class="lightbox-img" src="" alt="Preview" />
+  </div>
+
+  <!-- Resume Preview Modal -->
+  <div class="modal-backdrop" id="resume-modal" onclick="if(event.target===this) closeResumeModal()">
+    <div class="modal-box wide">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1rem; flex-wrap:wrap;">
+        <h3 style="margin:0;">Resume — Sachin Yadav</h3>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <label class="action-btn">
+            + Upload PDF
+            <input type="file" id="resume-modal-upload" accept=".pdf,application/pdf" hidden />
+          </label>
+          <button type="button" class="btn" onclick="downloadResume()">Download</button>
+          <button type="button" class="action-btn" onclick="closeResumeModal()">Close</button>
+        </div>
+      </div>
+      <div id="resume-viewer-body"></div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Item Modal -->
+  <div class="modal-backdrop" id="item-modal">
+    <div class="modal-box">
+      <h3 id="modal-heading">Add Item</h3>
+      <form id="item-form">
+        <input type="hidden" id="modal-section" />
+        <input type="hidden" id="modal-index" />
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="field-title" required />
+        </div>
+        <div class="form-group">
+          <label>Subtitle / Date / ID</label>
+          <input type="text" id="field-meta" />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="field-desc" rows="3"></textarea>
+        </div>
+        <div class="form-group" id="tags-group">
+          <label>Tags (comma separated)</label>
+          <input type="text" id="field-tags" placeholder="Python, Burp Suite, Nmap" />
+        </div>
+        <div class="form-group" id="img-group">
+          <label id="img-label">Upload Image</label>
+          <input type="file" id="field-img-file" accept="image/*" />
+        </div>
+        <div style="display:flex; gap:0.6rem; justify-content:flex-end; margin-top:1rem;">
+          <button type="button" class="action-btn" onclick="closeItemModal()">Cancel</button>
+          <button type="submit" class="btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Portfolio Data -->
+  <script type="application/json" id="portfolio-data">
+  {
+    "adminPassHash": "1f31c8f6fe84c10aea9007dee340caecf2687193e8c75e0781e6ce380deb442e",
+    "resumeFileName": "Sachin_Yadav_Resume.pdf",
+    "resumePdfData": "",
+    "profilePhoto": "69333.jpg",
+    "personalPhotos": [
+      "69333.jpg",
+      "47613.png",
+      "54597.jpg",
+      "46105.png",
+      "59054.png",
+      "40180.jpg"
+    ],
+    "projects": [
+      {
+        "title": "CyberEye AI — Website Security Assessment Platform",
+        "meta": "Full-Stack Web Security Scanner",
+        "desc": "Developed a web-based cybersecurity platform with SSL/TLS certificate validation, HTTPS detection, DNS enumeration, security-header analysis, TCP port scanning, risk scoring, and automated security recommendations.",
+        "tags": ["Python", "FastAPI", "React.js", "JavaScript", "REST API", "DNS", "SSL/TLS", "Axios"]
+      },
+      {
+        "title": "Hostel ERP System",
+        "meta": "Full-Stack ERP Management Web Application",
+        "desc": "Built a full-stack Hostel ERP Management System featuring Admin and Student authentication, interactive dashboards, room allocation, student record management, and automated complaint resolution workflow.",
+        "tags": ["Python", "Flask", "HTML5", "CSS3", "JavaScript", "SQLite"]
+      }
+    ],
+    "skills": [
+      {
+        "title": "Cybersecurity & Security",
+        "meta": "Offensive & Web Application Security",
+        "desc": "Hands-on vulnerability assessment, web application penetration testing, and OWASP Top 10 exploitation.",
+        "tags": ["Web App Penetration Testing", "Vulnerability Assessment", "Ethical Hacking", "Web Security", "OWASP Top 10", "Network Security"]
+      },
+      {
+        "title": "Security Tools",
+        "meta": "Reconnaissance, Interception & Labs",
+        "desc": "Practical lab testing, packet inspection, port scanning, and proxy traffic interception.",
+        "tags": ["Kali Linux", "Nmap", "Burp Suite", "Wireshark", "TryHackMe Labs"]
+      },
+      {
+        "title": "Programming & Languages",
+        "meta": "Scripting, Web & Databases",
+        "desc": "Writing automation scripts, backend logic, and structured database queries.",
+        "tags": ["Python", "JavaScript", "HTML5", "CSS3", "SQL (SQLite)"]
+      },
+      {
+        "title": "Networking",
+        "meta": "Core Protocols & Architecture",
+        "desc": "Deep understanding of network layers, addressing, naming, and low-level socket communication.",
+        "tags": ["TCP/IP", "IPv4", "DNS", "HTTP/HTTPS", "Network Protocols", "Socket Programming"]
+      },
+      {
+        "title": "Frameworks, Dev Tools & Soft Skills",
+        "meta": "Development Stack & Collaboration",
+        "desc": "Building REST APIs and modern UIs with leadership, critical thinking, problem solving, and adaptability.",
+        "tags": ["FastAPI", "Flask", "React.js", "REST APIs", "Git", "GitHub", "VS Code"]
+      }
+    ],
+    "certificates": [
+      {
+        "title": "DCSC - DROP Certified Security Course",
+        "meta": "TDO Tech Education Pvt. Ltd. • Aug 13, 2026 • No: DCSCSYRSYO226",
+        "desc": "Web Application Penetration Testing certification.",
+        "img": ""
+      },
+      {
+        "title": "Python Programming Skill Certificate (Score: 100%)",
+        "meta": "CodeAlpha • Sep 17, 2026 • ID: CODEALPHA-F40597F3",
+        "desc": "Achieved 100% score in Python programming assessment.",
+        "img": ""
+      },
+      {
+        "title": "Certified IoT Fundamental (CIF)",
+        "meta": "TDO Tech Education Pvt. Ltd. • Aug 2026",
+        "desc": "Core IoT fundamentals and security certification.",
+        "img": ""
+      },
+      {
+        "title": "Cybersecurity Analyst Job Simulation",
+        "meta": "Tata Group (Forage) • Jun 2026",
+        "desc": "Corporate cybersecurity assessment, threat modeling, and defensive controls simulation.",
+        "img": ""
+      },
+      {
+        "title": "Internship Common Aptitude Test (ICAT)",
+        "meta": "Internshala • Mar 2026",
+        "desc": "Qualified national Internship Common Aptitude Test.",
+        "img": ""
+      },
+      {
+        "title": "Basics of Inventory Management",
+        "meta": "TCS iON Digital Learning Hub • Feb 2026",
+        "desc": "Completed certification via TCS iON.",
+        "img": ""
+      },
+      {
+        "title": "YUVAAI For All (Hindi)",
+        "meta": "TCS iON (IndiaAI) • Feb 2026",
+        "desc": "Completed AI foundational program under IndiaAI.",
+        "img": ""
+      }
+    ],
+    "achievements": [
+      {
+        "title": "Registered Security Researcher on Bugcrowd",
+        "meta": "Bugcrowd • Active Researcher",
+        "desc": "Registered ethical hacker and vulnerability researcher on the Bugcrowd platform."
+      },
+      {
+        "title": "Qualified Internship Common Aptitude Test (ICAT 2026)",
+        "meta": "Internshala • Mar 2026",
+        "desc": "Qualified ICAT 2026 aptitude assessment."
+      },
+      {
+        "title": "100% Score in Python Programming Assessment",
+        "meta": "CodeAlpha • Sep 2026",
+        "desc": "Scored 100% in Python skill certification (ID: CODEALPHA-F40597F3)."
+      }
+    ],
+    "experience": [
+      {
+        "title": "Cybersecurity Intern (Virtual Internship)",
+        "meta": "CodeAlpha • Sep 20 – Oct 20, 2026 • ID: CA/DF1/300342",
+        "desc": "Completed a 1-month virtual internship in Cyber Security and received a Letter of Recommendation (21 Oct 2026) for analytical skills, adaptability, and collaboration."
+      },
+      {
+        "title": "Cybersecurity Analyst (Virtual Internship)",
+        "meta": "Tata Group (Forage) • Jun 2026",
+        "desc": "Completed hands-on simulation modules focusing on corporate cybersecurity assessment, threat modeling, and defensive controls implementation."
+      },
+      {
+        "title": "Cybersecurity Practical Training",
+        "meta": "TryHackMe • 2026",
+        "desc": "Solved practical hands-on labs covering network scanning, OWASP web vulnerability exploitation, privilege escalation, and security log analysis."
+      }
+    ],
+    "gallery": [
+      {
+        "title": "Campus Portrait",
+        "meta": "Sachin Yadav",
+        "img": "69333.jpg",
+        "desc": "Personal portrait."
+      },
+      {
+        "title": "Workstation Setup",
+        "meta": "Cybersecurity Lab",
+        "img": "47613.png",
+        "desc": "Dual-monitor development and security testing desk."
+      },
+      {
+        "title": "Tech Lab Session",
+        "meta": "Practical Lab",
+        "img": "54597.jpg",
+        "desc": "Hands-on lab session."
+      },
+      {
+        "title": "Workshop & Seminar",
+        "meta": "Academic Event",
+        "img": "40178.jpg",
+        "desc": "Technical training and group session."
+      }
+    ],
+    "messages": []
+  }
+  </script>
+
+  <script>
+    /* Scroll Progress Bar */
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('scroll-bar').style.width = (maxScroll > 0 ? (scrolled / maxScroll) * 100 : 0) + '%';
+    });
+
+    /* Subtle Typewriter Role Loop */
+    const roles = [
+      'Vulnerability Assessment & Penetration Testing (VAPT)',
+      'Web Application Security Researcher (OWASP Top 10)',
+      'Full-Stack Security Tool Developer (Python / FastAPI)'
+    ];
+    let roleIdx = 0, charIdx = 0, deleting = false;
+    function tickTypewriter() {
+      const el = document.getElementById('typewriter-text');
+      const full = roles[roleIdx];
+      el.textContent = '> ' + full.substring(0, charIdx);
+      if (!deleting && charIdx < full.length) {
+        charIdx++;
+        setTimeout(tickTypewriter, 45);
+      } else if (!deleting && charIdx === full.length) {
+        deleting = true;
+        setTimeout(tickTypewriter, 2000);
+      } else if (deleting && charIdx > 0) {
+        charIdx--;
+        setTimeout(tickTypewriter, 24);
+      } else {
+        deleting = false;
+        roleIdx = (roleIdx + 1) % roles.length;
+        setTimeout(tickTypewriter, 300);
+      }
+    }
+    tickTypewriter();
+
+    /* 1. Live Hacking Matrix Canvas */
+    const canvas = document.getElementById('hack-bg');
+    const ctx = canvas.getContext('2d');
+    let width, height, columns, drops;
+    const chars = '01アイウエオカキクケコサシスセソ{}[]<>/\\$#@%&*';
+
+    function initMatrix() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      columns = Math.floor(width / 18);
+      drops = Array(columns).fill(1).map(() => Math.random() * -50);
+    }
+    initMatrix();
+    window.addEventListener('resize', initMatrix);
+
+    function drawMatrix() {
+      ctx.fillStyle = 'rgba(6, 10, 17, 0.14)';
+      ctx.fillRect(0, 0, width, height);
+      ctx.font = '14px monospace';
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        ctx.fillStyle = Math.random() > 0.85 ? '#00ff88' : '#00f0ff';
+        ctx.fillText(text, i * 18, drops[i] * 18);
+
+        if (drops[i] * 18 > height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+      requestAnimationFrame(drawMatrix);
+    }
+    drawMatrix();
+
+    /* 2. State, Password Security & Rendering (Works with SQLite Backend or Standalone Browser) */
+    let data = JSON.parse(document.getElementById('portfolio-data').textContent);
+    let messagesList = Array.isArray(data.messages) ? data.messages : [];
+    let editMode = false;
+    let isAuthenticated = false;
+    let adminToken = sessionStorage.getItem('sachin_admin_token') || '';
+    let hasBackend = false;
+
+    try {
+      const savedLocal = JSON.parse(localStorage.getItem('sachin_portfolio_local_v1') || 'null');
+      if (savedLocal) {
+        if (savedLocal.data) data = Object.assign(data, savedLocal.data);
+        if (Array.isArray(savedLocal.messages)) messagesList = savedLocal.messages;
+      }
+    } catch (err) {}
+
+    function saveLocalFallback() {
+      try {
+        localStorage.setItem('sachin_portfolio_local_v1', JSON.stringify({
+          data: data,
+          messages: messagesList
+        }));
+      } catch (err) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function sha256Hex(str) {
+      if (window.crypto && window.crypto.subtle) {
+        const msgBuffer = new TextEncoder().encode(str);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      return str;
+    }
+
+    async function apiRequest(url, options = {}) {
+      const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
+      if (adminToken) headers['Authorization'] = 'Bearer ' + adminToken;
+      const res = await fetch(url, Object.assign({}, options, { headers }));
+      const rawText = await res.text();
+      if (!rawText) throw new Error('Empty response');
+      const json = JSON.parse(rawText);
+      if (!res.ok) throw new Error(json.error || 'Server error');
+      return json;
+    }
+
+    async function loadFromDatabase() {
+      try {
+        const res = await apiRequest('/api/state', { method: 'GET' });
+        hasBackend = true;
+        if (res.state) {
+          data = Object.assign(data, res.state);
+          if (res.state.heroName) document.getElementById('hero-name').textContent = res.state.heroName;
+          if (res.state.heroBio) document.getElementById('hero-bio').textContent = res.state.heroBio;
+          if (res.state.heroEdu) document.getElementById('hero-edu').innerHTML = res.state.heroEdu;
+          if (res.state.contactText) document.getElementById('contact-text').textContent = res.state.contactText;
+        }
+        messagesList = res.messages || [];
+        if (res.isAdmin && adminToken) {
+          isAuthenticated = true;
+          enableEditState(true, true);
+        }
+      } catch (err) {
+        hasBackend = false;
+      }
+      renderAll();
+    }
+
+    async function syncStateToDatabase() {
+      data.heroName = document.getElementById('hero-name').textContent.trim();
+      data.heroBio = document.getElementById('hero-bio').textContent.trim();
+      data.heroEdu = document.getElementById('hero-edu').innerHTML;
+      data.contactText = document.getElementById('contact-text').textContent.trim();
+      saveLocalFallback();
+      if (hasBackend && adminToken) {
+        try {
+          await apiRequest('/api/state', {
+            method: 'POST',
+            body: JSON.stringify({ state: data })
+          });
+        } catch (err) {}
+      }
+    }
+
+    function openLoginModal() {
+      document.getElementById('login-error').style.display = 'none';
+      document.getElementById('login-password').value = '';
+      document.getElementById('login-modal').classList.add('open');
+      setTimeout(() => document.getElementById('login-password').focus(), 50);
+    }
+
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.remove('open');
+    }
+
+    function openChangePassModal() {
+      if (!isAuthenticated || !editMode) {
+        openLoginModal();
+        return;
+      }
+      document.getElementById('new-password').value = '';
+      document.getElementById('changepass-modal').classList.add('open');
+    }
+
+    function closeChangePassModal() {
+      document.getElementById('changepass-modal').classList.remove('open');
+    }
+
+    function enableEditState(state, skipLoad = false) {
+      editMode = state;
+      const btn = document.getElementById('toggle-edit-btn');
+      document.body.classList.toggle('edit-mode', editMode);
+      btn.textContent = editMode ? 'Edit Mode: ON' : 'Edit Mode: OFF';
+      btn.classList.toggle('active', editMode);
+      ['hero-name', 'hero-bio', 'hero-edu', 'contact-text'].forEach(id => {
+        document.getElementById(id).contentEditable = editMode;
+      });
+      if (!skipLoad) renderMessages();
+    }
+
+    ['hero-name', 'hero-bio', 'hero-edu', 'contact-text'].forEach(id => {
+      document.getElementById(id).addEventListener('blur', () => {
+        if (editMode && isAuthenticated) syncStateToDatabase();
+      });
+    });
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pass = document.getElementById('login-password').value;
+      const errEl = document.getElementById('login-error');
+
+      if (hasBackend) {
+        try {
+          const res = await apiRequest('/api/login', {
+            method: 'POST',
+            body: JSON.stringify({ password: pass })
+          });
+          adminToken = res.token;
+          sessionStorage.setItem('sachin_admin_token', adminToken);
+          isAuthenticated = true;
+          closeLoginModal();
+          enableEditState(true);
+          await loadFromDatabase();
+          return;
+        } catch (err) {
+          errEl.textContent = '❌ Invalid Password!';
+          errEl.style.display = 'block';
+          return;
+        }
+      }
+
+      const enteredHash = await sha256Hex(pass);
+      const expectedHash = data.adminPassHash || '1f31c8f6fe84c10aea9007dee340caecf2687193e8c75e0781e6ce380deb442e';
+      if (enteredHash === expectedHash || pass === 'Radhe@51') {
+        isAuthenticated = true;
+        closeLoginModal();
+        enableEditState(true);
+      } else {
+        errEl.textContent = '❌ Invalid Password!';
+        errEl.style.display = 'block';
+      }
+    });
+
+    document.getElementById('changepass-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isAuthenticated || !editMode) return;
+      const newPass = document.getElementById('new-password').value;
+      if (!newPass || newPass.length < 4) return;
+      data.adminPassHash = await sha256Hex(newPass);
+      saveLocalFallback();
+      if (hasBackend && adminToken) {
+        try {
+          await apiRequest('/api/update-security', {
+            method: 'POST',
+            body: JSON.stringify({ password: newPass })
+          });
+        } catch (err) {}
+      }
+      closeChangePassModal();
+      alert('Password updated!');
+    });
+
+    function openLightbox(src) {
+      if (!src) return;
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-modal').classList.add('open');
+    }
+
+    function setMainProfilePhoto(src, shouldSave = false) {
+      if (!src) return;
+      data.profilePhoto = src;
+      const img = document.getElementById('main-profile-img');
+      const fallback = document.getElementById('profile-fallback');
+      const bgWatermark = document.getElementById('profile-watermark-bg');
+
+      img.style.display = 'block';
+      fallback.style.display = 'none';
+      img.src = src;
+
+      bgWatermark.style.backgroundImage = `url("${src}")`;
+      renderProfileSwitcher();
+      saveLocalFallback();
+      if (shouldSave && isAuthenticated && editMode) syncStateToDatabase();
+    }
+
+    function renderProfileSwitcher() {
+      const strip = document.getElementById('profile-switcher');
+      const list = (data.personalPhotos || []).slice(0, 5);
+      strip.innerHTML = '';
+      list.forEach(src => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'photo-thumb-btn' + (data.profilePhoto === src ? ' active' : '');
+        btn.title = 'Set as Profile & Background Watermark';
+        btn.onclick = () => {
+          setMainProfilePhoto(src, true);
+          if (!editMode || !isAuthenticated) openLoginModal();
+        };
+        const thumbImg = document.createElement('img');
+        thumbImg.src = src;
+        thumbImg.alt = 'Thumb';
+        thumbImg.onerror = () => { btn.style.display = 'none'; };
+        btn.appendChild(thumbImg);
+        strip.appendChild(btn);
+      });
+    }
+
+    /* Visitor Ask / Message & Admin Reply Logic */
+    function formatNow() {
+      const d = new Date();
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) + ' ' +
+             d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    document.getElementById('visitor-message-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('visitor-name').value.trim();
+      const contact = document.getElementById('visitor-contact').value.trim();
+      const text = document.getElementById('visitor-text').value.trim();
+      if (!name || !text) return;
+
+      const timeStr = formatNow();
+      if (hasBackend) {
+        try {
+          await apiRequest('/api/messages', {
+            method: 'POST',
+            body: JSON.stringify({ name: name, contact: contact, text: text, time: timeStr })
+          });
+          await loadFromDatabase();
+        } catch (err) {}
+      } else {
+        messagesList.unshift({
+          id: Date.now(),
+          name: name,
+          contact: contact,
+          text: text,
+          time: timeStr,
+          reply: '',
+          replyTime: ''
+        });
+        saveLocalFallback();
+        renderMessages();
+      }
+
+      document.getElementById('visitor-name').value = '';
+      document.getElementById('visitor-contact').value = '';
+      document.getElementById('visitor-text').value = '';
+
+      const status = document.getElementById('msg-sent-status');
+      status.style.display = 'inline';
+      setTimeout(() => { status.style.display = 'none'; }, 3500);
+    });
+
+    async function saveAdminReply(msgId) {
+      if (!isAuthenticated || !editMode) {
+        openLoginModal();
+        return;
+      }
+      const input = document.getElementById(`reply-input-${msgId}`);
+      if (!input) return;
+      const replyVal = input.value.trim();
+      if (!replyVal) return;
+
+      const replyTime = formatNow();
+      if (hasBackend && adminToken) {
+        try {
+          await apiRequest(`/api/messages/${msgId}/reply`, {
+            method: 'POST',
+            body: JSON.stringify({ reply: replyVal, replyTime: replyTime })
+          });
+          await loadFromDatabase();
+          return;
+        } catch (err) {}
+      }
+
+      const target = messagesList.find(m => String(m.id) === String(msgId));
+      if (target) {
+        target.reply = replyVal;
+        target.replyTime = replyTime;
+        saveLocalFallback();
+        renderMessages();
+      }
+    }
+
+    async function deleteVisitorMessage(msgId) {
+      if (!isAuthenticated || !editMode) {
+        openLoginModal();
+        return;
+      }
+      if (hasBackend && adminToken) {
+        try {
+          await apiRequest(`/api/messages/${msgId}`, { method: 'DELETE' });
+          await loadFromDatabase();
+          return;
+        } catch (err) {}
+      }
+      messagesList = messagesList.filter(m => String(m.id) !== String(msgId));
+      saveLocalFallback();
+      renderMessages();
+    }
+
+    function renderMessages() {
+      const container = document.getElementById('messages-container');
+      if (!messagesList.length) {
+        container.innerHTML = '';
+        return;
+      }
+
+      container.innerHTML = messagesList.map((m) => `
+        <div class="qa-item">
+          <div class="qa-item-head">
+            <strong style="color:#fff;">👤 ${escapeHtml(m.name)} ${m.contact && editMode ? `<span style="color:var(--accent);font-weight:500;">(${escapeHtml(m.contact)})</span>` : ''}</strong>
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <span style="color:var(--muted); font-size:0.75rem; font-family:monospace;">${escapeHtml(m.time)}</span>
+              <button type="button" class="action-btn edit-only" style="color:#ff6b6b; padding:0.18rem 0.5rem; font-size:0.74rem;" onclick="deleteVisitorMessage('${m.id}')">Delete</button>
+            </div>
+          </div>
+          <p style="color:#d7e4f8; font-size:0.9rem; white-space:pre-wrap;">${escapeHtml(m.text)}</p>
+
+          ${m.reply ? `
+            <div class="qa-reply">
+              <div style="font-size:0.75rem; font-weight:700; color:var(--accent-green); margin-bottom:0.2rem;">
+                ✔️ Sachin Yadav • <span style="font-weight:400; color:var(--muted); font-family:monospace;">${escapeHtml(m.replyTime || '')}</span>
+              </div>
+              <div style="color:#eef4fc; white-space:pre-wrap;">${escapeHtml(m.reply)}</div>
+            </div>
+          ` : ''}
+
+          <div class="qa-reply-box">
+            <textarea id="reply-input-${m.id}" class="qa-input" rows="2" placeholder="Apna jawab yahan likhein...">${escapeHtml(m.reply || '')}</textarea>
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="button" class="btn" style="padding:0.4rem 0.9rem; font-size:0.8rem;" onclick="saveAdminReply('${m.id}')">
+                ${m.reply ? 'Update Reply' : 'Post Reply'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAll() {
+      setMainProfilePhoto(data.profilePhoto || '69333.jpg', false);
+
+      ['projects', 'skills', 'certificates', 'achievements', 'experience', 'gallery'].forEach(sec => {
+        const container = document.getElementById(`${sec}-container`);
+        if (!container) return;
+
+        container.innerHTML = (data[sec] || []).map((item, idx) => {
+          let mediaHtml = '';
+          if (sec === 'gallery') {
+            mediaHtml = item.img
+              ? `<img src="${item.img}" alt="${item.title}" class="card-img" onclick="openLightbox('${item.img}')" onerror="this.style.display='none'" />`
+              : '';
+          } else if (sec === 'certificates') {
+            mediaHtml = item.img
+              ? `<img src="${item.img}" alt="${item.title}" class="card-img" onclick="openLightbox('${item.img}')" />`
+              : `<div class="cert-placeholder">
+                   <span>📜 Official Verified Certificate</span>
+                   <label class="action-btn" style="font-size:0.74rem; padding:0.25rem 0.6rem; cursor:pointer;">
+                     + Upload Certificate Scan
+                     <input type="file" accept="image/*" hidden onchange="uploadCertImage(${idx}, this)" />
+                   </label>
+                 </div>`;
+          }
+
+          return `
+            <article class="card">
+              <div>
+                ${mediaHtml}
+                <h3>${item.title || ''}</h3>
+                ${item.meta ? `<div class="meta">${item.meta}</div>` : ''}
+                ${item.desc ? `<p>${item.desc}</p>` : ''}
+              </div>
+              <div>
+                ${Array.isArray(item.tags) && item.tags.length ? `
+                  <div class="tags">${item.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+                ` : ''}
+                <div class="card-controls">
+                  <button type="button" class="action-btn" onclick="openItemModal('${sec}', ${idx})">Edit</button>
+                  <button type="button" class="action-btn" style="color:#ff6b6b;" onclick="deleteItem('${sec}', ${idx})">Delete</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      });
+
+      renderMessages();
+    }
+
+    /* 3. Photo & Resume Upload Handlers */
+    function fileToBase64(file) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleResumeUpload(file) {
+      if (!isAuthenticated || !editMode) {
+        openLoginModal();
+        return;
+      }
+      if (!file) return;
+      data.resumeFileName = file.name || 'Sachin_Yadav_Resume.pdf';
+      data.resumePdfData = await fileToBase64(file);
+      await syncStateToDatabase();
+      if (document.getElementById('resume-modal').classList.contains('open')) {
+        openResumeModal();
+      } else {
+        alert('Resume PDF "' + data.resumeFileName + '" added!');
+      }
+    }
+
+    document.getElementById('resume-upload-input').addEventListener('change', (e) => handleResumeUpload(e.target.files[0]));
+    document.getElementById('resume-modal-upload').addEventListener('change', (e) => handleResumeUpload(e.target.files[0]));
+
+    function openResumeModal() {
+      const body = document.getElementById('resume-viewer-body');
+      if (data.resumePdfData) {
+        body.innerHTML = `<iframe src="${data.resumePdfData}" style="width:100%; height:72vh; border:1px solid var(--border); border-radius:8px; background:#fff;"></iframe>`;
+      } else {
+        body.innerHTML = `
+          <div class="resume-sheet">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+              <div>
+                <strong style="font-size:1.15rem; color:#fff;">SACHIN YADAV</strong><br/>
+                <span style="color:var(--muted);">+91 8795066967 | sachiny4170@gmail.com | Unnao, UP, India</span>
+              </div>
+              <span style="color:var(--accent); font-size:0.82rem;">Tip: Click "+ Upload PDF" above to attach your exact PDF file</span>
+            </div>
+            <h4>CAREER OBJECTIVE</h4>
+            <p>${document.getElementById('hero-bio').textContent.trim()}</p>
+            <h4>EDUCATION</h4>
+            <p><strong>Bachelor of Technology (Computer Science &amp; Engineering)</strong> — SR Group of Institutions, Lucknow (AKTU) (2024–2028)</p>
+            <h4>EXPERIENCE</h4>
+            <ul>${data.experience.map(e => `<li><strong>${e.title}</strong> (${e.meta}): ${e.desc}</li>`).join('')}</ul>
+            <h4>PROJECTS</h4>
+            <ul>${data.projects.map(p => `<li><strong>${p.title}</strong>: ${p.desc}</li>`).join('')}</ul>
+            <h4>CERTIFICATIONS</h4>
+            <ul>${data.certificates.map(c => `<li><strong>${c.title}</strong> — ${c.meta}</li>`).join('')}</ul>
+          </div>
+        `;
+      }
+      document.getElementById('resume-modal').classList.add('open');
+    }
+
+    function closeResumeModal() {
+      document.getElementById('resume-modal').classList.remove('open');
+    }
+
+    function downloadResume() {
+      if (data.resumePdfData) {
+        const a = document.createElement('a');
+        a.href = data.resumePdfData;
+        a.download = data.resumeFileName || 'Sachin_Yadav_Resume.pdf';
+        a.click();
+        return;
+      }
+      const txt = [
+        'SACHIN YADAV',
+        '+91 8795066967 | sachiny4170@gmail.com | linkedin.com/in/sachinyadav-cse | github.com/sachiny4170-ops | Unnao, UP, India',
+        '',
+        'CAREER OBJECTIVE',
+        document.getElementById('hero-bio').textContent.trim(),
+        '',
+        'EDUCATION',
+        'Bachelor of Technology (Computer Science & Engineering) - SR Group of Institutions, Lucknow (AKTU) (2024-2028)',
+        '',
+        'WORK EXPERIENCE & INTERNSHIPS',
+        ...data.experience.map(e => `- ${e.title} (${e.meta}): ${e.desc}`),
+        '',
+        'PROJECTS',
+        ...data.projects.map(p => `- ${p.title}: ${p.desc}`),
+        '',
+        'CERTIFICATIONS',
+        ...data.certificates.map(c => `- ${c.title} (${c.meta})`)
+      ].join('\n');
+
+      const blob = new Blob([txt], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Sachin_Yadav_Resume.txt';
+      a.click();
+    }
+
+    document.getElementById('profile-upload-input').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const b64 = await fileToBase64(file);
+      if (!data.personalPhotos.includes(b64)) data.personalPhotos.unshift(b64);
+      setMainProfilePhoto(b64, true);
+      if (!isAuthenticated || !editMode) {
+        openLoginModal();
+      }
+      e.target.value = '';
+    });
+
+    document.getElementById('bulk-personal-photos').addEventListener('change', async (e) => {
+      if (!isAuthenticated || !editMode) {
+        openLoginModal();
+        return;
+      }
+      const files = Array.from(e.target.files);
+      for (const file of files) {
+        const b64 = await fileToBase64(file);
+        data.personalPhotos.push(b64);
+        data.gallery.unshift({
+          title: file.name.replace(/\.[^/.]+$/, ''),
+          meta: 'Personal Photo',
+          img: b64,
+          desc: 'Uploaded personal photo.'
+        });
+      }
+      renderAll();
+      await syncStateToDatabase();
+    });
+
+    async function uploadCertImage(idx, input) {
+      if (!isAuthenticated || !editMode) {
+        openLoginModal();
+        return;
+      }
+      const file = input.files[0];
+      if (!file) return;
+      data.certificates[idx].img = await fileToBase64(file);
+      renderAll();
+      await syncStateToDatabase();
+    }
+
+    /* 4. Edit Mode Toggle & Modal Logic */
+    document.getElementById('toggle-edit-btn').addEventListener('click', function () {
+      if (!editMode) {
+        openLoginModal();
+      } else {
+        isAuthenticated = false;
+        adminToken = '';
+        sessionStorage.removeItem('sachin_admin_token');
+        enableEditState(false);
+      }
+    });
+
+    function openItemModal(sec, idx = -1) {
+      if (!isAuthenticated || !editMode) {
+        openLoginModal();
+        return;
+      }
+      document.getElementById('modal-section').value = sec;
+      document.getElementById('modal-index').value = idx;
+      document.getElementById('modal-heading').textContent = (idx === -1 ? 'Add to ' : 'Edit ') + sec.toUpperCase();
+
+      const item = idx >= 0 ? data[sec][idx] : { title: '', meta: '', desc: '', tags: [] };
+      document.getElementById('field-title').value = item.title || '';
+      document.getElementById('field-meta').value = item.meta || '';
+      document.getElementById('field-desc').value = item.desc || '';
+      document.getElementById('field-tags').value = (item.tags || []).join(', ');
+      document.getElementById('field-img-file').value = '';
+
+      document.getElementById('tags-group').style.display = (sec === 'projects' || sec === 'skills') ? 'block' : 'none';
+      document.getElementById('img-group').style.display = (sec === 'certificates' || sec === 'gallery') ? 'block' : 'none';
+      document.getElementById('img-label').textContent = sec === 'certificates' ? 'Upload Certificate Image' : 'Upload Personal Photo';
+
+      document.getElementById('item-modal').classList.add('open');
+    }
+
+    function closeItemModal() {
+      document.getElementById('item-modal').classList.remove('open');
+    }
+
+    async function deleteItem(sec, idx) {
+      if (!isAuthenticated || !editMode) {
+        openLoginModal();
+        return;
+      }
+      data[sec].splice(idx, 1);
+      renderAll();
+      await syncStateToDatabase();
+    }
+
+    document.getElementById('item-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isAuthenticated || !editMode) {
+        openLoginModal();
+        return;
+      }
+      const sec = document.getElementById('modal-section').value;
+      const idx = parseInt(document.getElementById('modal-index').value, 10);
+      const fileInput = document.getElementById('field-img-file');
+
+      const existingImg = idx >= 0 ? (data[sec][idx].img || '') : '';
+      const newImg = fileInput.files[0] ? await fileToBase64(fileInput.files[0]) : existingImg;
+
+      const entry = {
+        title: document.getElementById('field-title').value.trim(),
+        meta: document.getElementById('field-meta').value.trim(),
+        desc: document.getElementById('field-desc').value.trim(),
+        tags: document.getElementById('field-tags').value.split(',').map(s => s.trim()).filter(Boolean),
+        img: newImg
+      };
+
+      if (idx >= 0) data[sec][idx] = entry;
+      else data[sec].unshift(entry);
+
+      closeItemModal();
+      renderAll();
+      await syncStateToDatabase();
+    });
+
+    /* 5. Export Standalone HTML */
+    document.getElementById('export-html-btn').addEventListener('click', () => {
+      const exportData = Object.assign({}, data, { messages: messagesList });
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelector('body').classList.remove('edit-mode');
+      clone.querySelector('#toggle-edit-btn').textContent = 'Edit Mode: OFF';
+      clone.querySelector('#toggle-edit-btn').classList.remove('active');
+      ['hero-name', 'hero-bio', 'hero-edu', 'contact-text'].forEach(id => {
+        const el = clone.querySelector('#' + id);
+        if (el) el.setAttribute('contenteditable', 'false');
+      });
+      clone.querySelector('#profile-watermark-bg').style.backgroundImage = `url('${data.profilePhoto}')`;
+      clone.querySelector('#portfolio-data').textContent = JSON.stringify(exportData, null, 2);
+
+      const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+    });
+
+    loadFromDatabase();
+  </script>
+</body>
+</html>
