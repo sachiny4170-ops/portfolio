@@ -712,7 +712,7 @@
           <h1>Hi, I'm <span id="hero-name" contenteditable="false">Er.Sachin Yadav</span></h1>
           <div class="typewriter-line" id="typewriter-text">&gt; Vulnerability Assessment &amp; Penetration Testing (VAPT)</div>
           <p id="hero-bio" contenteditable="false">
-            Computer Science student with a strong foundation in Cybersecurity, Web Security, and Networking. Hands-on experience in vulnerability assessment and web application penetration testing through TryHackMe labs, virtual internships, and security projects using Kali Linux, Burp Suite, Nmap, and Python, with working knowledge of the OWASP Top 10.
+            Computer Science Student with a strong foundation in Cybersecurity, Web Security, and Networking. Hands-on experience in vulnerability assessment and web application penetration testing through TryHackMe labs, virtual internships, and security projects using Kali Linux, Burp Suite, Nmap, and Python, with working knowledge of the OWASP Top 10.
           </p>
           <div class="edu-tag" id="hero-edu" contenteditable="false">
             <strong>Education:</strong> B.Tech (Computer Science &amp; Engineering) — SR Group of Institutions, Lucknow (AKTU) • 2024–2028
@@ -746,7 +746,7 @@
             <img id="main-profile-img" src="59054.png" alt="Sachin Yadav"
                  onerror="this.style.display='none'; document.getElementById('profile-fallback').style.display='block';" />
             <div class="profile-fallback" id="profile-fallback" style="display:none;">
-              <strong>Sachin Yadav</strong><br/>
+              <strong>Er.Sachin Yadav</strong><br/>
               Click "+ Upload My Photo" to set your portrait
             </div>
           </div>
@@ -858,7 +858,7 @@
     </section>
   </main>
 
-  <footer>© 2026 Sachin Yadav • Unnao, UP, India</footer>
+  <footer>© 2026 Er.Sachin Yadav • Unnao, UP, India</footer>
 
   <!-- Password Only Security Login Modal (No OTP, No Forgot Option) -->
   <div class="modal-backdrop" id="login-modal" onclick="if(event.target===this) closeLoginModal()">
@@ -919,7 +919,7 @@
   </div>
 
   <!-- Add / Edit Item Modal -->
-  <div class="modal-backdrop" id="item-modal">
+  <div class="modal-backdrop" id="item-modal" onclick="if(event.target===this) closeItemModal()">
     <div class="modal-box">
       <h3 id="modal-heading">Add Item</h3>
       <form id="item-form">
@@ -945,7 +945,7 @@
           <label id="img-label">Upload Image</label>
           <input type="file" id="field-img-file" accept="image/*" />
         </div>
-        <div style="display:flex; gap:0.6rem; justify-content:flex-end; margin-top:1rem;">
+        <div style="display:flex; gap:0.6rem; justify-content:flex-end; margin-top:1.1rem;">
           <button type="button" class="action-btn" onclick="closeItemModal()">Cancel</button>
           <button type="submit" class="btn">Save</button>
         </div>
@@ -953,887 +953,669 @@
     </div>
   </div>
 
-  <!-- Portfolio Data -->
-  <script type="application/json" id="portfolio-data">
-  {
-    "adminPassHash": "1f31c8f6fe84c10aea9007dee340caecf2687193e8c75e0781e6ce380deb442e",
-    "resumeFileName": "Sachin_Yadav_Resume.pdf",
-    "resumePdfData": "",
-    "profilePhoto": "59054.png",
-    "personalPhotos": [
-      "59054.png",
-      "54597.jpg"
-    ],
-    "projects": [
-      {
-        "title": "CyberEye AI — Website Security Assessment Platform",
-        "meta": "Full-Stack Web Security Scanner",
-        "desc": "Developed a web-based cybersecurity platform with SSL/TLS certificate validation, HTTPS detection, DNS enumeration, security-header analysis, TCP port scanning, risk scoring, and automated security recommendations.",
-        "tags": ["Python", "FastAPI", "React.js", "JavaScript", "REST API", "DNS", "SSL/TLS", "Axios"]
-      },
-      {
-        "title": "Hostel ERP System",
-        "meta": "Full-Stack ERP Management Web Application",
-        "desc": "Built a full-stack Hostel ERP Management System featuring Admin and Student authentication, interactive dashboards, room allocation, student record management, and automated complaint resolution workflow.",
-        "tags": ["Python", "Flask", "HTML5", "CSS3", "JavaScript", "SQLite"]
-      }
-    ],
-    "skills": [
-      {
-        "title": "Cybersecurity & Security",
-        "meta": "Offensive & Web Application Security",
-        "desc": "Hands-on vulnerability assessment, web application penetration testing, and OWASP Top 10 exploitation.",
-        "tags": ["Web App Penetration Testing", "Vulnerability Assessment", "Ethical Hacking", "Web Security", "OWASP Top 10", "Network Security"]
-      },
-      {
-        "title": "Security Tools",
-        "meta": "Reconnaissance, Interception & Labs",
-        "desc": "Practical lab testing, packet inspection, port scanning, and proxy traffic interception.",
-        "tags": ["Kali Linux", "Nmap", "Burp Suite", "Wireshark", "TryHackMe Labs"]
-      },
-      {
-        "title": "Programming & Languages",
-        "meta": "Scripting, Web & Databases",
-        "desc": "Writing automation scripts, backend logic, and structured database queries.",
-        "tags": ["Python", "JavaScript", "HTML5", "CSS3", "SQL (SQLite)"]
-      },
-      {
-        "title": "Networking",
-        "meta": "Core Protocols & Architecture",
-        "desc": "Deep understanding of network layers, addressing, naming, and low-level socket communication.",
-        "tags": ["TCP/IP", "IPv4", "DNS", "HTTP/HTTPS", "Network Protocols", "Socket Programming"]
-      },
-      {
-        "title": "Frameworks, Dev Tools & Soft Skills",
-        "meta": "Development Stack & Collaboration",
-        "desc": "Building REST APIs and modern UIs with leadership, critical thinking, problem solving, and adaptability.",
-        "tags": ["FastAPI", "Flask", "React.js", "REST APIs", "Git", "GitHub", "VS Code"]
-      }
-    ],
-    "certificates": [
-      {
-        "title": "DCSC - DROP Certified Security Course",
-        "meta": "TDO Tech Education Pvt. Ltd. • Aug 13, 2026 • No: DCSCSYRSYO226",
-        "desc": "Web Application Penetration Testing certification.",
-        "img": ""
-      },
-      {
-        "title": "Python Programming Skill Certificate (Score: 100%)",
-        "meta": "CodeAlpha • Sep 17, 2026 • ID: CODEALPHA-F40597F3",
-        "desc": "Achieved 100% score in Python programming assessment.",
-        "img": ""
-      },
-      {
-        "title": "Certified IoT Fundamental (CIF)",
-        "meta": "TDO Tech Education Pvt. Ltd. • Aug 2026",
-        "desc": "Core IoT fundamentals and security certification.",
-        "img": ""
-      },
-      {
-        "title": "Cybersecurity Analyst Job Simulation",
-        "meta": "Tata Group (Forage) • Jun 2026",
-        "desc": "Corporate cybersecurity assessment, threat modeling, and defensive controls simulation.",
-        "img": ""
-      },
-      {
-        "title": "Internship Common Aptitude Test (ICAT)",
-        "meta": "Internshala • Mar 2026",
-        "desc": "Qualified national Internship Common Aptitude Test.",
-        "img": ""
-      },
-      {
-        "title": "Basics of Inventory Management",
-        "meta": "TCS iON Digital Learning Hub • Feb 2026",
-        "desc": "Completed certification via TCS iON.",
-        "img": ""
-      },
-      {
-        "title": "YUVAAI For All (Hindi)",
-        "meta": "TCS iON (IndiaAI) • Feb 2026",
-        "desc": "Completed AI foundational program under IndiaAI.",
-        "img": ""
-      }
-    ],
-    "achievements": [
-      {
-        "title": "Registered Security Researcher on Bugcrowd",
-        "meta": "Bugcrowd • Active Researcher",
-        "desc": "Registered ethical hacker and vulnerability researcher on the Bugcrowd platform."
-      },
-      {
-        "title": "Qualified Internship Common Aptitude Test (ICAT 2026)",
-        "meta": "Internshala • Mar 2026",
-        "desc": "Qualified ICAT 2026 aptitude assessment."
-      },
-      {
-        "title": "100% Score in Python Programming Assessment",
-        "meta": "CodeAlpha • Sep 2026",
-        "desc": "Scored 100% in Python skill certification (ID: CODEALPHA-F40597F3)."
-      }
-    ],
-    "experience": [
-      {
-        "title": "Cybersecurity Intern (Virtual Internship)",
-        "meta": "CodeAlpha • Sep 20 – Oct 20, 2026 • ID: CA/DF1/300342",
-        "desc": "Completed a 1-month virtual internship in Cyber Security and received a Letter of Recommendation (21 Oct 2026) for analytical skills, adaptability, and collaboration."
-      },
-      {
-        "title": "Cybersecurity Analyst (Virtual Internship)",
-        "meta": "Tata Group (Forage) • Jun 2026",
-        "desc": "Completed hands-on simulation modules focusing on corporate cybersecurity assessment, threat modeling, and defensive controls implementation."
-      },
-      {
-        "title": "Cybersecurity Practical Training",
-        "meta": "TryHackMe • 2026",
-        "desc": "Solved practical hands-on labs covering network scanning, OWASP web vulnerability exploitation, privilege escalation, and security log analysis."
-      }
-    ],
-    "gallery": [
-      {
-        "title": "Profile Portrait",
-        "meta": "Sachin Yadav",
-        "img": "59054.png",
-        "desc": "Personal portrait."
-      },
-      {
-        "title": "Personal Portrait",
-        "meta": "Sachin Yadav",
-        "img": "54597.jpg",
-        "desc": "Personal portrait."
-      }
-    ],
-    "messages": []
-  }
-  </script>
-
   <script>
-    /* Scroll Progress Bar */
-    window.addEventListener('scroll', () => {
-      const scrolled = window.scrollY;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      document.getElementById('scroll-bar').style.width = (maxScroll > 0 ? (scrolled / maxScroll) * 100 : 0) + '%';
+    const STORAGE_KEY = "sachin_portfolio_v1";
+    const PASS_KEY = "sachin_portfolio_pass";
+    const DEFAULT_PASS = "sachin123";
+
+    const DEFAULT_DATA = {
+      profilePhoto: "59054.png",
+      profilePhotos: ["59054.png", "1.jpeg", "2.jpeg", "6.jpeg", "7.jpeg"],
+      resumePdfData: "",
+      resumePdfName: "Sachin_Yadav_Resume.pdf",
+      hero: {
+        name: "Er.Sachin Yadav",
+        bio: "Computer Science Student with a strong foundation in Cybersecurity, Web Security, and Networking. Hands-on experience in vulnerability assessment and web application penetration testing through TryHackMe labs, virtual internships, and security projects using Kali Linux, Burp Suite, Nmap, and Python, with working knowledge of the OWASP Top 10.",
+        edu: "<strong>Education:</strong> B.Tech (Computer Science &amp; Engineering) — SR Group of Institutions, Lucknow (AKTU) • 2024–2028"
+      },
+      contactText: "Unnao, UP, India • Seeking an entry-level VAPT / Penetration Tester role or internship to identify, exploit, and report security vulnerabilities.",
+      projects: [
+        {
+          title: "CyberEye AI — Website Security Assessment Platform",
+          meta: "Python • FastAPI • React.js • Vite • Tailwind CSS",
+          desc: "Full-stack security scanner performing SSL/TLS validation, HTTPS checks, DNS enumeration, HTTP security header analysis, TCP port scanning, risk scoring, and PDF report generation.",
+          tags: ["Python", "FastAPI", "React.js", "VAPT"],
+          img: ""
+        },
+        {
+          title: "Hostel ERP Management System",
+          meta: "Python (Flask) • HTML5 • CSS3 • JavaScript • SQLite",
+          desc: "Role-based portal for Admin and Student authentication, interactive dashboards, room allocation, and complaint workflows.",
+          tags: ["Flask", "SQLite", "Full-Stack"],
+          img: ""
+        }
+      ],
+      skills: [
+        {
+          title: "VAPT & Offensive Security",
+          meta: "Web & Network Assessment",
+          desc: "Reconnaissance, vulnerability assessment, web application exploitation concepts, and OWASP Top 10 testing.",
+          tags: ["Burp Suite", "Nmap", "SQLmap", "Metasploit", "Wireshark", "Kali Linux"],
+          img: ""
+        },
+        {
+          title: "Programming & Web Stack",
+          meta: "Automation & Tooling",
+          desc: "Building security scripts, REST APIs, and responsive web interfaces.",
+          tags: ["Python", "JavaScript", "SQL", "FastAPI", "Flask", "React.js"],
+          img: ""
+        }
+      ],
+      certificates: [
+        {
+          title: "DROP Certified Security Course (DCSC)",
+          meta: "Web Application Penetration Testing • Aug 2026",
+          desc: "Completed web application security and penetration testing training through The DROP Organization / TDO Tech Education.",
+          tags: ["Web Pentest", "OWASP", "DCSC"],
+          img: ""
+        },
+        {
+          title: "Certified IoT Fundamental (CIF)",
+          meta: "TDO Tech Education • Aug 2026",
+          desc: "Foundational certification covering Internet of Things architecture, protocols, and security considerations.",
+          tags: ["IoT Security", "Fundamentals"],
+          img: ""
+        }
+      ],
+      achievements: [
+        {
+          title: "Python Programming Assessment — 100% Score",
+          meta: "CodeAlpha • Sep 2026",
+          desc: "Achieved a 100% score in Python programming skill evaluation during virtual internship.",
+          tags: ["Python", "100% Score"],
+          img: ""
+        },
+        {
+          title: "INIT CTF Participation (Team Cyber Warriors 26)",
+          meta: "Hackers In India • Nov 2026",
+          desc: "Participated in Capture The Flag challenges sponsored by TryHackMe.",
+          tags: ["CTF", "Cyber Warriors 26"],
+          img: ""
+        }
+      ],
+      experience: [
+        {
+          title: "Cybersecurity Intern",
+          meta: "CodSoft • Nov 2026",
+          desc: "Completed hands-on cybersecurity tasks and vulnerability analysis assignments.",
+          tags: ["Cybersecurity", "Internship"],
+          img: ""
+        },
+        {
+          title: "Cybersecurity Intern",
+          meta: "CodeAlpha • Sep – Oct 2026",
+          desc: "Completed a 1-month virtual internship in Cyber Security and received a Letter of Recommendation.",
+          tags: ["VAPT", "Security Labs", "LOR"],
+          img: ""
+        },
+        {
+          title: "Cybersecurity Analyst Job Simulation",
+          meta: "Tata Group (Forage) • Jun 2026",
+          desc: "Completed simulation modules on corporate cybersecurity assessment, threat modeling, and defensive controls.",
+          tags: ["Threat Modeling", "Defense"],
+          img: ""
+        }
+      ],
+      gallery: [
+        { title: "Photo 1", meta: "Gallery", desc: "", tags: [], img: "1.jpeg" },
+        { title: "Photo 2", meta: "Gallery", desc: "", tags: [], img: "2.jpeg" },
+        { title: "Photo 3", meta: "Gallery", desc: "", tags: [], img: "3.jpeg" },
+        { title: "Photo 4", meta: "Gallery", desc: "", tags: [], img: "4.jpeg" },
+        { title: "Photo 5", meta: "Gallery", desc: "", tags: [], img: "5.jpeg" },
+        { title: "Photo 6", meta: "Gallery", desc: "", tags: [], img: "6.jpeg" },
+        { title: "Photo 7", meta: "Gallery", desc: "", tags: [], img: "7.jpeg" },
+        { title: "Photo 8", meta: "Gallery", desc: "", tags: [], img: "8.jpeg" },
+        { title: "Photo 9", meta: "Gallery", desc: "", tags: [], img: "9.jpeg" }
+      ],
+      messages: []
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_DATA),
+          ...parsed,
+          hero: { ...DEFAULT_DATA.hero, ...(parsed.hero || {}) },
+          gallery: Array.isArray(parsed.gallery) && parsed.gallery.length ? parsed.gallery : structuredClone(DEFAULT_DATA.gallery),
+          messages: Array.isArray(parsed.messages) ? parsed.messages : []
+        };
+      } catch {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    let state = loadData();
+    let isEditMode = false;
+    let pendingImgDataUrl = "";
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Storage limit reached:", e);
+      }
+    }
+
+    function getPassword() {
+      return localStorage.getItem(PASS_KEY) || DEFAULT_PASS;
+    }
+
+    /* Scroll Bar */
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+      document.getElementById("scroll-bar").style.width = `${Math.min(100, Math.max(0, pct))}%`;
     });
 
-    /* Subtle Typewriter Role Loop */
-    const roles = [
-      'Vulnerability Assessment & Penetration Testing (VAPT)',
-      'Web Application Security Researcher (OWASP Top 10)',
-      'Full-Stack Security Tool Developer (Python / FastAPI)'
-    ];
-    let roleIdx = 0, charIdx = 0, deleting = false;
-    function tickTypewriter() {
-      const el = document.getElementById('typewriter-text');
-      const full = roles[roleIdx];
-      el.textContent = '> ' + full.substring(0, charIdx);
-      if (!deleting && charIdx < full.length) {
-        charIdx++;
-        setTimeout(tickTypewriter, 45);
-      } else if (!deleting && charIdx === full.length) {
-        deleting = true;
-        setTimeout(tickTypewriter, 2000);
-      } else if (deleting && charIdx > 0) {
-        charIdx--;
-        setTimeout(tickTypewriter, 24);
-      } else {
-        deleting = false;
-        roleIdx = (roleIdx + 1) % roles.length;
-        setTimeout(tickTypewriter, 300);
+    /* Matrix Rain Background */
+    (function initMatrix() {
+      const canvas = document.getElementById("hack-bg");
+      const ctx = canvas.getContext("2d");
+      const chars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノ</>VAPT#";
+      let columns = 0;
+      let drops = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        columns = Math.floor(canvas.width / 16);
+        drops = Array.from({ length: columns }, () => Math.random() * (canvas.height / 16));
       }
-    }
-    tickTypewriter();
+      resize();
+      window.addEventListener("resize", resize);
 
-    /* 1. Live Hacking Matrix Canvas */
-    const canvas = document.getElementById('hack-bg');
-    const ctx = canvas.getContext('2d');
-    let width, height, columns, drops;
-    const chars = '01アイウエオカキクケコサシスセソ{}[]<>/\\$#@%&*';
-
-    function initMatrix() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      columns = Math.floor(width / 18);
-      drops = Array(columns).fill(1).map(() => Math.random() * -50);
-    }
-    initMatrix();
-    window.addEventListener('resize', initMatrix);
-
-    function drawMatrix() {
-      ctx.fillStyle = 'rgba(6, 10, 17, 0.14)';
-      ctx.fillRect(0, 0, width, height);
-      ctx.font = '14px monospace';
-
-      for (let i = 0; i < drops.length; i++) {
-        const text = chars[Math.floor(Math.random() * chars.length)];
-        ctx.fillStyle = Math.random() > 0.85 ? '#00ff88' : '#00f0ff';
-        ctx.fillText(text, i * 18, drops[i] * 18);
-
-        if (drops[i] * 18 > height && Math.random() > 0.975) {
-          drops[i] = 0;
+      setInterval(() => {
+        ctx.fillStyle = "rgba(6, 10, 17, 0.08)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.font = "14px monospace";
+        for (let i = 0; i < drops.length; i++) {
+          const text = chars[Math.floor(Math.random() * chars.length)];
+          ctx.fillStyle = i % 7 === 0 ? "#00ff88" : "#00f0ff";
+          ctx.fillText(text, i * 16, drops[i] * 16);
+          if (drops[i] * 16 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+          drops[i]++;
         }
-        drops[i]++;
-      }
-      requestAnimationFrame(drawMatrix);
-    }
-    drawMatrix();
+      }, 45);
+    })();
 
-    /* 2. State, Password Security & Rendering (Works with SQLite Backend or Standalone Browser) */
-    let data = JSON.parse(document.getElementById('portfolio-data').textContent);
-    let messagesList = Array.isArray(data.messages) ? data.messages : [];
-    let editMode = false;
-    let isAuthenticated = false;
-    let adminToken = sessionStorage.getItem('sachin_admin_token') || '';
-    let hasBackend = false;
-
-    try {
-      const savedLocal = JSON.parse(localStorage.getItem('sachin_portfolio_local_v1') || 'null');
-      if (savedLocal) {
-        if (savedLocal.data) data = Object.assign(data, savedLocal.data);
-        if (Array.isArray(savedLocal.messages)) messagesList = savedLocal.messages;
-      }
-    } catch (err) {}
-
-    function saveLocalFallback() {
-      try {
-        localStorage.setItem('sachin_portfolio_local_v1', JSON.stringify({
-          data: data,
-          messages: messagesList
-        }));
-      } catch (err) {}
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    async function sha256Hex(str) {
-      if (window.crypto && window.crypto.subtle) {
-        const msgBuffer = new TextEncoder().encode(str);
-        const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-        const hashArray = Array.from(new Uint8Array(hashBuffer));
-        return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-      return str;
-    }
-
-    async function apiRequest(url, options = {}) {
-      const headers = Object.assign({ 'Content-Type': 'application/json' }, options.headers || {});
-      if (adminToken) headers['Authorization'] = 'Bearer ' + adminToken;
-      const res = await fetch(url, Object.assign({}, options, { headers }));
-      const rawText = await res.text();
-      if (!rawText) throw new Error('Empty response');
-      const json = JSON.parse(rawText);
-      if (!res.ok) throw new Error(json.error || 'Server error');
-      return json;
-    }
-
-    async function loadFromDatabase() {
-      try {
-        const res = await apiRequest('/api/state', { method: 'GET' });
-        hasBackend = true;
-        if (res.state) {
-          data = Object.assign(data, res.state);
-          if (res.state.heroName) document.getElementById('hero-name').textContent = res.state.heroName;
-          if (res.state.heroBio) document.getElementById('hero-bio').textContent = res.state.heroBio;
-          if (res.state.heroEdu) document.getElementById('hero-edu').innerHTML = res.state.heroEdu;
-          if (res.state.contactText) document.getElementById('contact-text').textContent = res.state.contactText;
-        }
-        messagesList = res.messages || [];
-        if (res.isAdmin && adminToken) {
-          isAuthenticated = true;
-          enableEditState(true, true);
-        }
-      } catch (err) {
-        hasBackend = false;
-      }
-      renderAll();
-    }
-
-    async function syncStateToDatabase() {
-      data.heroName = document.getElementById('hero-name').textContent.trim();
-      data.heroBio = document.getElementById('hero-bio').textContent.trim();
-      data.heroEdu = document.getElementById('hero-edu').innerHTML;
-      data.contactText = document.getElementById('contact-text').textContent.trim();
-      saveLocalFallback();
-      if (hasBackend && adminToken) {
-        try {
-          await apiRequest('/api/state', {
-            method: 'POST',
-            body: JSON.stringify({ state: data })
-          });
-        } catch (err) {}
-      }
-    }
-
-    function openLoginModal() {
-      document.getElementById('login-error').style.display = 'none';
-      document.getElementById('login-password').value = '';
-      document.getElementById('login-modal').classList.add('open');
-      setTimeout(() => document.getElementById('login-password').focus(), 50);
-    }
-
-    function closeLoginModal() {
-      document.getElementById('login-modal').classList.remove('open');
-    }
-
-    function openChangePassModal() {
-      if (!isAuthenticated || !editMode) {
-        openLoginModal();
-        return;
-      }
-      document.getElementById('new-password').value = '';
-      document.getElementById('changepass-modal').classList.add('open');
-    }
-
-    function closeChangePassModal() {
-      document.getElementById('changepass-modal').classList.remove('open');
-    }
-
-    function enableEditState(state, skipLoad = false) {
-      editMode = state;
-      const btn = document.getElementById('toggle-edit-btn');
-      document.body.classList.toggle('edit-mode', editMode);
-      btn.textContent = editMode ? 'Edit Mode: ON' : 'Edit Mode: OFF';
-      btn.classList.toggle('active', editMode);
-      ['hero-name', 'hero-bio', 'hero-edu', 'contact-text'].forEach(id => {
-        document.getElementById(id).contentEditable = editMode;
-      });
-      if (!skipLoad) renderMessages();
-    }
-
-    ['hero-name', 'hero-bio', 'hero-edu', 'contact-text'].forEach(id => {
-      document.getElementById(id).addEventListener('blur', () => {
-        if (editMode && isAuthenticated) syncStateToDatabase();
-      });
-    });
-
-    document.getElementById('login-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const pass = document.getElementById('login-password').value;
-      const errEl = document.getElementById('login-error');
-
-      if (hasBackend) {
-        try {
-          const res = await apiRequest('/api/login', {
-            method: 'POST',
-            body: JSON.stringify({ password: pass })
-          });
-          adminToken = res.token;
-          sessionStorage.setItem('sachin_admin_token', adminToken);
-          isAuthenticated = true;
-          closeLoginModal();
-          enableEditState(true);
-          await loadFromDatabase();
-          return;
-        } catch (err) {
-          errEl.textContent = '❌ Invalid Password!';
-          errEl.style.display = 'block';
+    /* Typewriter Effect */
+    (function initTypewriter() {
+      const el = document.getElementById("typewriter-text");
+      const lines = [
+        "> Vulnerability Assessment & Penetration Testing (VAPT)",
+        "> Web Application Security • OWASP Top 10 • Burp Suite",
+        "> Network Reconnaissance • Nmap • Python Automation"
+      ];
+      let lineIdx = 0, charIdx = 0, deleting = false;
+      function tick() {
+        const current = lines[lineIdx];
+        el.textContent = deleting ? current.slice(0, --charIdx) : current.slice(0, ++charIdx);
+        if (!deleting && charIdx === current.length) {
+          deleting = true;
+          setTimeout(tick, 1800);
           return;
         }
+        if (deleting && charIdx === 0) {
+          deleting = false;
+          lineIdx = (lineIdx + 1) % lines.length;
+        }
+        setTimeout(tick, deleting ? 32 : 55);
       }
+      tick();
+    })();
 
-      const enteredHash = await sha256Hex(pass);
-      const expectedHash = data.adminPassHash || '1f31c8f6fe84c10aea9007dee340caecf2687193e8c75e0781e6ce380deb442e';
-      if (enteredHash === expectedHash || pass === 'Radhe@51') {
-        isAuthenticated = true;
-        closeLoginModal();
-        enableEditState(true);
-      } else {
-        errEl.textContent = '❌ Invalid Password!';
-        errEl.style.display = 'block';
-      }
-    });
-
-    document.getElementById('changepass-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!isAuthenticated || !editMode) return;
-      const newPass = document.getElementById('new-password').value;
-      if (!newPass || newPass.length < 4) return;
-      data.adminPassHash = await sha256Hex(newPass);
-      saveLocalFallback();
-      if (hasBackend && adminToken) {
-        try {
-          await apiRequest('/api/update-security', {
-            method: 'POST',
-            body: JSON.stringify({ password: newPass })
-          });
-        } catch (err) {}
-      }
-      closeChangePassModal();
-      alert('Password updated!');
-    });
-
-    function openLightbox(src) {
+    /* Profile Photo Sync */
+    function setProfilePhoto(src) {
       if (!src) return;
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-modal').classList.add('open');
-    }
-
-    function setMainProfilePhoto(src, shouldSave = false) {
-      if (!src) return;
-      data.profilePhoto = src;
-      const img = document.getElementById('main-profile-img');
-      const fallback = document.getElementById('profile-fallback');
-      const bgWatermark = document.getElementById('profile-watermark-bg');
-
-      img.style.display = 'block';
-      fallback.style.display = 'none';
+      state.profilePhoto = src;
+      if (!state.profilePhotos.includes(src)) {
+        state.profilePhotos.unshift(src);
+      }
+      const img = document.getElementById("main-profile-img");
+      const fb = document.getElementById("profile-fallback");
+      img.style.display = "block";
+      fb.style.display = "none";
       img.src = src;
-
-      bgWatermark.style.backgroundImage = `url("${src}")`;
+      document.getElementById("profile-watermark-bg").style.backgroundImage = `url('${src}')`;
       renderProfileSwitcher();
-      saveLocalFallback();
-      if (shouldSave && isAuthenticated && editMode) syncStateToDatabase();
+      saveData();
     }
 
     function renderProfileSwitcher() {
-      const strip = document.getElementById('profile-switcher');
-      const list = (data.personalPhotos || []).slice(0, 5);
-      strip.innerHTML = '';
-      list.forEach(src => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'photo-thumb-btn' + (data.profilePhoto === src ? ' active' : '');
-        btn.title = 'Set as Profile & Background Watermark';
-        btn.onclick = () => {
-          setMainProfilePhoto(src, true);
-          if (!editMode || !isAuthenticated) openLoginModal();
-        };
-        const thumbImg = document.createElement('img');
-        thumbImg.src = src;
-        thumbImg.alt = 'Thumb';
-        thumbImg.onerror = () => { btn.style.display = 'none'; };
-        btn.appendChild(thumbImg);
+      const strip = document.getElementById("profile-switcher");
+      strip.innerHTML = "";
+      state.profilePhotos.forEach((src) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `photo-thumb-btn${state.profilePhoto === src ? " active" : ""}`;
+        btn.title = "Switch profile photo";
+        const im = document.createElement("img");
+        im.src = src;
+        im.alt = "Profile option";
+        btn.appendChild(im);
+        btn.addEventListener("click", () => setProfilePhoto(src));
         strip.appendChild(btn);
       });
     }
 
-    /* Visitor Ask / Message & Admin Reply Logic */
-    function formatNow() {
-      const d = new Date();
-      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) + ' ' +
-             d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
-    }
-
-    document.getElementById('visitor-message-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = document.getElementById('visitor-name').value.trim();
-      const contact = document.getElementById('visitor-contact').value.trim();
-      const text = document.getElementById('visitor-text').value.trim();
-      if (!name || !text) return;
-
-      const timeStr = formatNow();
-      if (hasBackend) {
-        try {
-          await apiRequest('/api/messages', {
-            method: 'POST',
-            body: JSON.stringify({ name: name, contact: contact, text: text, time: timeStr })
-          });
-          await loadFromDatabase();
-        } catch (err) {}
-      } else {
-        messagesList.unshift({
-          id: Date.now(),
-          name: name,
-          contact: contact,
-          text: text,
-          time: timeStr,
-          reply: '',
-          replyTime: ''
-        });
-        saveLocalFallback();
-        renderMessages();
-      }
-
-      document.getElementById('visitor-name').value = '';
-      document.getElementById('visitor-contact').value = '';
-      document.getElementById('visitor-text').value = '';
-
-      const status = document.getElementById('msg-sent-status');
-      status.style.display = 'inline';
-      setTimeout(() => { status.style.display = 'none'; }, 3500);
+    document.getElementById("profile-upload-input").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => setProfilePhoto(reader.result);
+      reader.readAsDataURL(file);
+      e.target.value = "";
     });
 
-    async function saveAdminReply(msgId) {
-      if (!isAuthenticated || !editMode) {
-        openLoginModal();
-        return;
-      }
-      const input = document.getElementById(`reply-input-${msgId}`);
-      if (!input) return;
-      const replyVal = input.value.trim();
-      if (!replyVal) return;
+    /* Render Sections */
+    function renderSection(sectionName) {
+      const container = document.getElementById(`${sectionName}-container`);
+      if (!container) return;
+      container.innerHTML = "";
+      const items = state[sectionName] || [];
 
-      const replyTime = formatNow();
-      if (hasBackend && adminToken) {
-        try {
-          await apiRequest(`/api/messages/${msgId}/reply`, {
-            method: 'POST',
-            body: JSON.stringify({ reply: replyVal, replyTime: replyTime })
+      items.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const topDiv = document.createElement("div");
+        if (item.img) {
+          const img = document.createElement("img");
+          img.className = "card-img";
+          img.src = item.img;
+          img.alt = item.title || sectionName;
+          img.addEventListener("click", () => {
+            document.getElementById("lightbox-img").src = item.img;
+            document.getElementById("lightbox-modal").classList.add("open");
           });
-          await loadFromDatabase();
-          return;
-        } catch (err) {}
-      }
+          topDiv.appendChild(img);
+        } else if (sectionName === "certificates") {
+          const ph = document.createElement("div");
+          ph.className = "cert-placeholder";
+          ph.innerHTML = `<span>🏅 Verified Credential</span><strong>${escapeHtml(item.meta || "")}</strong>`;
+          topDiv.appendChild(ph);
+        }
 
-      const target = messagesList.find(m => String(m.id) === String(msgId));
-      if (target) {
-        target.reply = replyVal;
-        target.replyTime = replyTime;
-        saveLocalFallback();
-        renderMessages();
-      }
+        const h3 = document.createElement("h3");
+        h3.textContent = item.title || "";
+        topDiv.appendChild(h3);
+
+        if (item.meta) {
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          meta.textContent = item.meta;
+          topDiv.appendChild(meta);
+        }
+
+        if (item.desc) {
+          const p = document.createElement("p");
+          p.textContent = item.desc;
+          topDiv.appendChild(p);
+        }
+
+        if (Array.isArray(item.tags) && item.tags.length) {
+          const tagsWrap = document.createElement("div");
+          tagsWrap.className = "tags";
+          item.tags.forEach((t) => {
+            const span = document.createElement("span");
+            span.className = "tag";
+            span.textContent = t;
+            tagsWrap.appendChild(span);
+          });
+          topDiv.appendChild(tagsWrap);
+        }
+
+        const controls = document.createElement("div");
+        controls.className = "card-controls";
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "action-btn";
+        editBtn.textContent = "Edit";
+        editBtn.onclick = () => openItemModal(sectionName, idx);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "action-btn";
+        delBtn.textContent = "Delete";
+        delBtn.onclick = () => {
+          state[sectionName].splice(idx, 1);
+          saveData();
+          renderSection(sectionName);
+        };
+
+        controls.appendChild(editBtn);
+        controls.appendChild(delBtn);
+
+        card.appendChild(topDiv);
+        card.appendChild(controls);
+        container.appendChild(card);
+      });
     }
 
-    async function deleteVisitorMessage(msgId) {
-      if (!isAuthenticated || !editMode) {
-        openLoginModal();
-        return;
-      }
-      if (hasBackend && adminToken) {
-        try {
-          await apiRequest(`/api/messages/${msgId}`, { method: 'DELETE' });
-          await loadFromDatabase();
-          return;
-        } catch (err) {}
-      }
-      messagesList = messagesList.filter(m => String(m.id) !== String(msgId));
-      saveLocalFallback();
+    function renderAllSections() {
+      document.getElementById("hero-name").textContent = state.hero.name;
+      document.getElementById("hero-bio").textContent = state.hero.bio;
+      document.getElementById("hero-edu").innerHTML = state.hero.edu;
+      document.getElementById("contact-text").textContent = state.contactText;
+      document.getElementById("main-profile-img").src = state.profilePhoto;
+      document.getElementById("profile-watermark-bg").style.backgroundImage = `url('${state.profilePhoto}')`;
+      renderProfileSwitcher();
+      ["projects", "skills", "certificates", "achievements", "experience", "gallery"].forEach(renderSection);
       renderMessages();
     }
+
+    /* Bulk Gallery Upload */
+    document.getElementById("bulk-personal-photos").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      for (const file of files) {
+        const dataUrl = await readFileAsDataURL(file);
+        state.gallery.push({
+          title: file.name.replace(/\.[^.]+$/, ""),
+          meta: "Gallery Photo",
+          desc: "",
+          tags: [],
+          img: dataUrl
+        });
+      }
+      saveData();
+      renderSection("gallery");
+      e.target.value = "";
+    });
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    /* Add / Edit Modal */
+    function openItemModal(section, index = -1) {
+      pendingImgDataUrl = "";
+      document.getElementById("modal-section").value = section;
+      document.getElementById("modal-index").value = index;
+      document.getElementById("field-img-file").value = "";
+
+      if (index >= 0 && state[section][index]) {
+        const item = state[section][index];
+        document.getElementById("modal-heading").textContent = "Edit Item";
+        document.getElementById("field-title").value = item.title || "";
+        document.getElementById("field-meta").value = item.meta || "";
+        document.getElementById("field-desc").value = item.desc || "";
+        document.getElementById("field-tags").value = (item.tags || []).join(", ");
+        pendingImgDataUrl = item.img || "";
+      } else {
+        document.getElementById("modal-heading").textContent = "Add Item";
+        document.getElementById("field-title").value = "";
+        document.getElementById("field-meta").value = "";
+        document.getElementById("field-desc").value = "";
+        document.getElementById("field-tags").value = "";
+      }
+      document.getElementById("item-modal").classList.add("open");
+    }
+
+    function closeItemModal() {
+      document.getElementById("item-modal").classList.remove("open");
+    }
+
+    document.getElementById("field-img-file").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      if (file) pendingImgDataUrl = await readFileAsDataURL(file);
+    });
+
+    document.getElementById("item-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const section = document.getElementById("modal-section").value;
+      const index = parseInt(document.getElementById("modal-index").value, 10);
+      const tags = document.getElementById("field-tags").value
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const newItem = {
+        title: document.getElementById("field-title").value.trim(),
+        meta: document.getElementById("field-meta").value.trim(),
+        desc: document.getElementById("field-desc").value.trim(),
+        tags,
+        img: pendingImgDataUrl
+      };
+
+      if (index >= 0) {
+        state[section][index] = newItem;
+      } else {
+        state[section].push(newItem);
+      }
+      saveData();
+      renderSection(section);
+      closeItemModal();
+    });
+
+    /* Edit Mode & Password */
+    const editBtn = document.getElementById("toggle-edit-btn");
+    editBtn.addEventListener("click", () => {
+      if (!isEditMode) {
+        document.getElementById("login-password").value = "";
+        document.getElementById("login-error").style.display = "none";
+        document.getElementById("login-modal").classList.add("open");
+      } else {
+        disableEditMode();
+      }
+    });
+
+    function enableEditMode() {
+      isEditMode = true;
+      document.body.classList.add("edit-mode");
+      editBtn.textContent = "Edit Mode: ON";
+      editBtn.classList.add("active");
+      ["hero-name", "hero-bio", "hero-edu", "contact-text"].forEach((id) => {
+        document.getElementById(id).contentEditable = "true";
+      });
+    }
+
+    function disableEditMode() {
+      state.hero.name = document.getElementById("hero-name").textContent.trim();
+      state.hero.bio = document.getElementById("hero-bio").textContent.trim();
+      state.hero.edu = document.getElementById("hero-edu").innerHTML.trim();
+      state.contactText = document.getElementById("contact-text").textContent.trim();
+      saveData();
+
+      isEditMode = false;
+      document.body.classList.remove("edit-mode");
+      editBtn.textContent = "Edit Mode: OFF";
+      editBtn.classList.remove("active");
+      ["hero-name", "hero-bio", "hero-edu", "contact-text"].forEach((id) => {
+        document.getElementById(id).contentEditable = "false";
+      });
+    }
+
+    function closeLoginModal() {
+      document.getElementById("login-modal").classList.remove("open");
+    }
+
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entered = document.getElementById("login-password").value;
+      if (entered === getPassword()) {
+        closeLoginModal();
+        enableEditMode();
+      } else {
+        document.getElementById("login-error").style.display = "block";
+      }
+    });
+
+    function openChangePassModal() {
+      document.getElementById("new-password").value = "";
+      document.getElementById("changepass-modal").classList.add("open");
+    }
+
+    function closeChangePassModal() {
+      document.getElementById("changepass-modal").classList.remove("open");
+    }
+
+    document.getElementById("changepass-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nextPass = document.getElementById("new-password").value;
+      localStorage.setItem(PASS_KEY, nextPass);
+      closeChangePassModal();
+    });
+
+    /* Visitor Messages & Replies */
+    document.getElementById("visitor-message-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("visitor-name").value.trim();
+      const contact = document.getElementById("visitor-contact").value.trim();
+      const text = document.getElementById("visitor-text").value.trim();
+      if (!name || !text) return;
+
+      state.messages.unshift({
+        id: Date.now(),
+        name,
+        contact,
+        text,
+        reply: state.messages[0]?.reply || "",
+        time: new Date().toLocaleString()
+      });
+      saveData();
+      e.target.reset();
+      const st = document.getElementById("msg-sent-status");
+      st.style.display = "inline";
+      setTimeout(() => (st.style.display = "none"), 2500);
+      renderMessages();
+    });
 
     function renderMessages() {
-      const container = document.getElementById('messages-container');
-      if (!messagesList.length) {
-        container.innerHTML = '';
-        return;
-      }
-
-      container.innerHTML = messagesList.map((m) => `
-        <div class="qa-item">
+      const box = document.getElementById("messages-container");
+      box.innerHTML = "";
+      state.messages.forEach((m, i) => {
+        const item = document.createElement("div");
+        item.className = "qa-item";
+        item.innerHTML = `
           <div class="qa-item-head">
-            <strong style="color:#fff;">👤 ${escapeHtml(m.name)} ${m.contact && editMode ? `<span style="color:var(--accent);font-weight:500;">(${escapeHtml(m.contact)})</span>` : ''}</strong>
-            <div style="display:flex; align-items:center; gap:0.5rem;">
-              <span style="color:var(--muted); font-size:0.75rem; font-family:monospace;">${escapeHtml(m.time)}</span>
-              <button type="button" class="action-btn edit-only" style="color:#ff6b6b; padding:0.18rem 0.5rem; font-size:0.74rem;" onclick="deleteVisitorMessage('${m.id}')">Delete</button>
-            </div>
+            <strong style="color:#fff;">${escapeHtml(m.name)}</strong>
+            <span style="color:var(--muted); font-size:0.78rem;">${escapeHtml(m.time || "")}</span>
           </div>
-          <p style="color:#d7e4f8; font-size:0.9rem; white-space:pre-wrap;">${escapeHtml(m.text)}</p>
-
-          ${m.reply ? `
-            <div class="qa-reply">
-              <div style="font-size:0.75rem; font-weight:700; color:var(--accent-green); margin-bottom:0.2rem;">
-                ✔️ Sachin Yadav • <span style="font-weight:400; color:var(--muted); font-family:monospace;">${escapeHtml(m.replyTime || '')}</span>
-              </div>
-              <div style="color:#eef4fc; white-space:pre-wrap;">${escapeHtml(m.reply)}</div>
-            </div>
-          ` : ''}
-
+          <p style="color:var(--text); font-size:0.9rem;">${escapeHtml(m.text)}</p>
+          ${m.reply ? `<div class="qa-reply"><strong>Reply:</strong> ${escapeHtml(m.reply)}</div>` : ""}
           <div class="qa-reply-box">
-            <textarea id="reply-input-${m.id}" class="qa-input" rows="2" placeholder="Apna jawab yahan likhein...">${escapeHtml(m.reply || '')}</textarea>
-            <div style="display:flex; justify-content:flex-end;">
-              <button type="button" class="btn" style="padding:0.4rem 0.9rem; font-size:0.8rem;" onclick="saveAdminReply('${m.id}')">
-                ${m.reply ? 'Update Reply' : 'Post Reply'}
-              </button>
+            <input type="text" class="qa-input" id="reply-input-${i}" value="${escapeAttr(m.reply || "")}" placeholder="Write reply..." />
+            <div style="display:flex; gap:0.4rem;">
+              <button type="button" class="action-btn" onclick="saveReply(${i})">Save Reply</button>
+              <button type="button" class="action-btn" onclick="deleteMessage(${i})">Delete</button>
             </div>
           </div>
-        </div>
-      `).join('');
+        `;
+        box.appendChild(item);
+      });
     }
 
-    function renderAll() {
-      setMainProfilePhoto(data.profilePhoto || '69333.jpg', false);
-
-      ['projects', 'skills', 'certificates', 'achievements', 'experience', 'gallery'].forEach(sec => {
-        const container = document.getElementById(`${sec}-container`);
-        if (!container) return;
-
-        container.innerHTML = (data[sec] || []).map((item, idx) => {
-          let mediaHtml = '';
-          if (sec === 'gallery') {
-            mediaHtml = item.img
-              ? `<img src="${item.img}" alt="${item.title}" class="card-img" onclick="openLightbox('${item.img}')" onerror="this.style.display='none'" />`
-              : '';
-          } else if (sec === 'certificates') {
-            mediaHtml = item.img
-              ? `<img src="${item.img}" alt="${item.title}" class="card-img" onclick="openLightbox('${item.img}')" />`
-              : `<div class="cert-placeholder">
-                   <span>📜 Official Verified Certificate</span>
-                   <label class="action-btn" style="font-size:0.74rem; padding:0.25rem 0.6rem; cursor:pointer;">
-                     + Upload Certificate Scan
-                     <input type="file" accept="image/*" hidden onchange="uploadCertImage(${idx}, this)" />
-                   </label>
-                 </div>`;
-          }
-
-          return `
-            <article class="card">
-              <div>
-                ${mediaHtml}
-                <h3>${item.title || ''}</h3>
-                ${item.meta ? `<div class="meta">${item.meta}</div>` : ''}
-                ${item.desc ? `<p>${item.desc}</p>` : ''}
-              </div>
-              <div>
-                ${Array.isArray(item.tags) && item.tags.length ? `
-                  <div class="tags">${item.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-                ` : ''}
-                <div class="card-controls">
-                  <button type="button" class="action-btn" onclick="openItemModal('${sec}', ${idx})">Edit</button>
-                  <button type="button" class="action-btn" style="color:#ff6b6b;" onclick="deleteItem('${sec}', ${idx})">Delete</button>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-      });
-
+    function saveReply(i) {
+      const val = document.getElementById(`reply-input-${i}`).value.trim();
+      state.messages[i].reply = val;
+      saveData();
       renderMessages();
     }
 
-    /* 3. Photo & Resume Upload Handlers */
-    function fileToBase64(file) {
-      return new Promise(resolve => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.readAsDataURL(file);
-      });
+    function deleteMessage(i) {
+      state.messages.splice(i, 1);
+      saveData();
+      renderMessages();
     }
 
-    async function handleResumeUpload(file) {
-      if (!isAuthenticated || !editMode) {
-        openLoginModal();
-        return;
-      }
-      if (!file) return;
-      data.resumeFileName = file.name || 'Sachin_Yadav_Resume.pdf';
-      data.resumePdfData = await fileToBase64(file);
-      await syncStateToDatabase();
-      if (document.getElementById('resume-modal').classList.contains('open')) {
-        openResumeModal();
-      } else {
-        alert('Resume PDF "' + data.resumeFileName + '" added!');
-      }
-    }
-
-    document.getElementById('resume-upload-input').addEventListener('change', (e) => handleResumeUpload(e.target.files[0]));
-    document.getElementById('resume-modal-upload').addEventListener('change', (e) => handleResumeUpload(e.target.files[0]));
-
+    /* Resume Modal & Download */
     function openResumeModal() {
-      const body = document.getElementById('resume-viewer-body');
-      if (data.resumePdfData) {
-        body.innerHTML = `<iframe src="${data.resumePdfData}" style="width:100%; height:72vh; border:1px solid var(--border); border-radius:8px; background:#fff;"></iframe>`;
+      const body = document.getElementById("resume-viewer-body");
+      if (state.resumePdfData) {
+        body.innerHTML = `<iframe src="${state.resumePdfData}" style="width:100%; height:70vh; border:none; border-radius:8px;"></iframe>`;
       } else {
         body.innerHTML = `
           <div class="resume-sheet">
-            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
-              <div>
-                <strong style="font-size:1.15rem; color:#fff;">SACHIN YADAV</strong><br/>
-                <span style="color:var(--muted);">+91 8795066967 | sachiny4170@gmail.com | Unnao, UP, India</span>
-              </div>
-              <span style="color:var(--accent); font-size:0.82rem;">Tip: Click "+ Upload PDF" above to attach your exact PDF file</span>
-            </div>
-            <h4>CAREER OBJECTIVE</h4>
-            <p>${document.getElementById('hero-bio').textContent.trim()}</p>
-            <h4>EDUCATION</h4>
-            <p><strong>Bachelor of Technology (Computer Science &amp; Engineering)</strong> — SR Group of Institutions, Lucknow (AKTU) (2024–2028)</p>
-            <h4>EXPERIENCE</h4>
-            <ul>${data.experience.map(e => `<li><strong>${e.title}</strong> (${e.meta}): ${e.desc}</li>`).join('')}</ul>
-            <h4>PROJECTS</h4>
-            <ul>${data.projects.map(p => `<li><strong>${p.title}</strong>: ${p.desc}</li>`).join('')}</ul>
-            <h4>CERTIFICATIONS</h4>
-            <ul>${data.certificates.map(c => `<li><strong>${c.title}</strong> — ${c.meta}</li>`).join('')}</ul>
+            <h3 style="color:#fff; margin-bottom:0.2rem;">Er.Sachin Yadav</h3>
+            <div style="color:var(--accent); font-size:0.85rem;">B.Tech CSE • Cybersecurity &amp; VAPT Enthusiast • Unnao, UP, India</div>
+            <h4>Summary</h4>
+            <p>${escapeHtml(state.hero.bio)}</p>
+            <h4>Education</h4>
+            <p>${state.hero.edu}</p>
+            <h4>Technical Skills</h4>
+            <p>Kali Linux, Burp Suite, Nmap, SQLmap, Metasploit, Wireshark, OWASP Top 10, Python, FastAPI, Flask, React.js, SQLite.</p>
           </div>
         `;
       }
-      document.getElementById('resume-modal').classList.add('open');
+      document.getElementById("resume-modal").classList.add("open");
     }
 
     function closeResumeModal() {
-      document.getElementById('resume-modal').classList.remove('open');
+      document.getElementById("resume-modal").classList.remove("open");
     }
 
     function downloadResume() {
-      if (data.resumePdfData) {
-        const a = document.createElement('a');
-        a.href = data.resumePdfData;
-        a.download = data.resumeFileName || 'Sachin_Yadav_Resume.pdf';
+      if (state.resumePdfData) {
+        const a = document.createElement("a");
+        a.href = state.resumePdfData;
+        a.download = state.resumePdfName || "Sachin_Yadav_Resume.pdf";
         a.click();
         return;
       }
       const txt = [
-        'SACHIN YADAV',
-        '+91 8795066967 | sachiny4170@gmail.com | linkedin.com/in/sachinyadav-cse | github.com/sachiny4170-ops | Unnao, UP, India',
-        '',
-        'CAREER OBJECTIVE',
-        document.getElementById('hero-bio').textContent.trim(),
-        '',
-        'EDUCATION',
-        'Bachelor of Technology (Computer Science & Engineering) - SR Group of Institutions, Lucknow (AKTU) (2024-2028)',
-        '',
-        'WORK EXPERIENCE & INTERNSHIPS',
-        ...data.experience.map(e => `- ${e.title} (${e.meta}): ${e.desc}`),
-        '',
-        'PROJECTS',
-        ...data.projects.map(p => `- ${p.title}: ${p.desc}`),
-        '',
-        'CERTIFICATIONS',
-        ...data.certificates.map(c => `- ${c.title} (${c.meta})`)
-      ].join('\n');
-
-      const blob = new Blob([txt], { type: 'text/plain' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'Sachin_Yadav_Resume.txt';
+        "SACHIN YADAV — CYBERSECURITY & VAPT PORTFOLIO",
+        "Location: Unnao, UP, India | Phone: +91 8795066967 | Email: sachiny4170@gmail.com",
+        "",
+        "SUMMARY",
+        state.hero.bio,
+        "",
+        "EDUCATION",
+        "B.Tech (Computer Science & Engineering) — SR Group of Institutions, Lucknow (AKTU) • 2024–2028",
+        "",
+        "TOOLS & SKILLS",
+        "Kali Linux, Burp Suite, Nmap, SQLmap, Metasploit, Wireshark, Python, FastAPI, Flask, React.js, SQLite"
+      ].join("\n");
+      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Sachin_Yadav_Resume.txt";
       a.click();
+      URL.revokeObjectURL(url);
     }
 
-    document.getElementById('profile-upload-input').addEventListener('change', async (e) => {
+    async function handleResumeUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
-      if (!isAuthenticated || !editMode) { e.target.value = ''; openLoginModal(); return; }
-      const b64 = await fileToBase64(file);
-      if (!data.personalPhotos.includes(b64)) data.personalPhotos.unshift(b64);
-      setMainProfilePhoto(b64, true);
-      await syncStateToDatabase();
-      e.target.value = '';
-    });
-
-    document.getElementById('bulk-personal-photos').addEventListener('change', async (e) => {
-      if (!isAuthenticated || !editMode) {
-        openLoginModal();
-        return;
+      state.resumePdfData = await readFileAsDataURL(file);
+      state.resumePdfName = file.name;
+      saveData();
+      if (document.getElementById("resume-modal").classList.contains("open")) {
+        openResumeModal();
       }
-      const files = Array.from(e.target.files);
-      for (const file of files) {
-        const b64 = await fileToBase64(file);
-        data.personalPhotos.push(b64);
-        data.gallery.unshift({
-          title: file.name.replace(/\.[^/.]+$/, ''),
-          meta: 'Personal Photo',
-          img: b64,
-          desc: 'Uploaded personal photo.'
-        });
-      }
-      renderAll();
-      await syncStateToDatabase();
-    });
-
-    async function uploadCertImage(idx, input) {
-      if (!isAuthenticated || !editMode) {
-        openLoginModal();
-        return;
-      }
-      const file = input.files[0];
-      if (!file) return;
-      data.certificates[idx].img = await fileToBase64(file);
-      renderAll();
-      await syncStateToDatabase();
+      e.target.value = "";
     }
+    document.getElementById("resume-upload-input").addEventListener("change", handleResumeUpload);
+    document.getElementById("resume-modal-upload").addEventListener("change", handleResumeUpload);
 
-    /* 4. Edit Mode Toggle & Modal Logic */
-    document.getElementById('toggle-edit-btn').addEventListener('click', function () {
-      if (!editMode) {
-        openLoginModal();
-      } else {
-        isAuthenticated = false;
-        adminToken = '';
-        sessionStorage.removeItem('sachin_admin_token');
-        enableEditState(false);
-      }
-    });
-
-    function openItemModal(sec, idx = -1) {
-      if (!isAuthenticated || !editMode) {
-        openLoginModal();
-        return;
-      }
-      document.getElementById('modal-section').value = sec;
-      document.getElementById('modal-index').value = idx;
-      document.getElementById('modal-heading').textContent = (idx === -1 ? 'Add to ' : 'Edit ') + sec.toUpperCase();
-
-      const item = idx >= 0 ? data[sec][idx] : { title: '', meta: '', desc: '', tags: [] };
-      document.getElementById('field-title').value = item.title || '';
-      document.getElementById('field-meta').value = item.meta || '';
-      document.getElementById('field-desc').value = item.desc || '';
-      document.getElementById('field-tags').value = (item.tags || []).join(', ');
-      document.getElementById('field-img-file').value = '';
-
-      document.getElementById('tags-group').style.display = (sec === 'projects' || sec === 'skills') ? 'block' : 'none';
-      document.getElementById('img-group').style.display = (sec === 'certificates' || sec === 'gallery') ? 'block' : 'none';
-      document.getElementById('img-label').textContent = sec === 'certificates' ? 'Upload Certificate Image' : 'Upload Personal Photo';
-
-      document.getElementById('item-modal').classList.add('open');
-    }
-
-    function closeItemModal() {
-      document.getElementById('item-modal').classList.remove('open');
-    }
-
-    async function deleteItem(sec, idx) {
-      if (!isAuthenticated || !editMode) {
-        openLoginModal();
-        return;
-      }
-      data[sec].splice(idx, 1);
-      renderAll();
-      await syncStateToDatabase();
-    }
-
-    document.getElementById('item-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!isAuthenticated || !editMode) {
-        openLoginModal();
-        return;
-      }
-      const sec = document.getElementById('modal-section').value;
-      const idx = parseInt(document.getElementById('modal-index').value, 10);
-      const fileInput = document.getElementById('field-img-file');
-
-      const existingImg = idx >= 0 ? (data[sec][idx].img || '') : '';
-      const newImg = fileInput.files[0] ? await fileToBase64(fileInput.files[0]) : existingImg;
-
-      const entry = {
-        title: document.getElementById('field-title').value.trim(),
-        meta: document.getElementById('field-meta').value.trim(),
-        desc: document.getElementById('field-desc').value.trim(),
-        tags: document.getElementById('field-tags').value.split(',').map(s => s.trim()).filter(Boolean),
-        img: newImg
-      };
-
-      if (idx >= 0) data[sec][idx] = entry;
-      else data[sec].unshift(entry);
-
-      closeItemModal();
-      renderAll();
-      await syncStateToDatabase();
-    });
-
-    /* 5. Export Standalone HTML */
-    document.getElementById('export-html-btn').addEventListener('click', () => {
-      const exportData = Object.assign({}, data, { messages: messagesList });
-      const clone = document.documentElement.cloneNode(true);
-      clone.querySelector('body').classList.remove('edit-mode');
-      clone.querySelector('#toggle-edit-btn').textContent = 'Edit Mode: OFF';
-      clone.querySelector('#toggle-edit-btn').classList.remove('active');
-      ['hero-name', 'hero-bio', 'hero-edu', 'contact-text'].forEach(id => {
-        const el = clone.querySelector('#' + id);
-        if (el) el.setAttribute('contenteditable', 'false');
-      });
-      clone.querySelector('#profile-watermark-bg').style.backgroundImage = `url('${data.profilePhoto}')`;
-      clone.querySelector('#portfolio-data').textContent = JSON.stringify(exportData, null, 2);
-
-      const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'index.html';
+    /* Export HTML */
+    document.getElementById("export-html-btn").addEventListener("click", () => {
+      const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
       a.click();
+      URL.revokeObjectURL(url);
     });
 
-    loadFromDatabase();
+    function escapeHtml(str = "") {
+      return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function escapeAttr(str = "") {
+      return escapeHtml(str);
+    }
+
+    renderAllSections();
   </script>
 </body>
 </html>
